@@ -70,7 +70,7 @@ Detail perintah Git lengkap ada di **[CONTRIBUTING.md](./CONTRIBUTING.md)**.
 
 ---
 
-## 6. Mulai Cepat (5 Menit)
+## 6. Setup Project
 1. Baca **[SETUP.md](./SETUP.md)** untuk install Laragon/MySQL + buat DB `chronodesk_db` + jalankan `backend/` dan `frontend/`.
 2. Buka **[Figma Design](https://www.figma.com/design/yoWFAvrbxjTMOaJ3M2qAOE)** & **[Flowchart FigJam](https://www.figma.com/board/Wi0KKYBakVGtWNTSnQg6m6)**.
 3. Cek tab namamu di **[Google Sheets Task](https://docs.google.com/spreadsheets/d/1CbxK-vK-pg3SZxLYLF1Ru57uOgCEdAZq1UIok9KVsuM/edit)**, buat branch dari `dev/frontend`, `dev/backend`, atau `dev/ai-agents`, dan mulai kerjakan!
