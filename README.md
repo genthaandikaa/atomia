@@ -25,7 +25,7 @@ Sistem manajemen operasional perusahaan lengkap (**HRIS + Project Management + M
 
 | Sumber | Fungsi | Tautan |
 |---|---|---|
-| **Figma UI/UX Design (Editor Tim)** | Design System Anti-Slop, Wireframe & High-Fi Screens (kolaborasi 4 anggota) | [Buka Figma Design](https://www.figma.com/design/cZf2sdcEFMLXyMUBIwfaIF) |
+| **Figma UI/UX Design (Edu Master)** | Design System Anti-Slop (Figma Variables) & 4 Core High-Fi Screens (`1440px`) | [Buka Figma Design](https://www.figma.com/design/yoWFAvrbxjTMOaJ3M2qAOE) |
 | **Figma Flowchart v2.1 (FigJam)** | 4 Diagram urut Fase 1–9 (04:00 → 12:00 → 17:00 → HRD/SP/KPI) & Arsitektur | [Buka Board FigJam](https://www.figma.com/board/Wi0KKYBakVGtWNTSnQg6m6) |
 | **Master PRD v2.1 (Single Source of Truth)** | Spesifikasi lengkap fitur, 51 tabel MySQL, 6 AI Agents, API contract & UI Tokens | [docs/prd/chronodesk-master-prd.md](./docs/prd/chronodesk-master-prd.md) |
 | **Pembagian Task 1-per-1 (Google Sheets)** | 126 task spesifik per anggota tim, jadwal harian 15 Des – 5 Jan, & tracker | [Buka Google Sheets](https://docs.google.com/spreadsheets/d/1CbxK-vK-pg3SZxLYLF1Ru57uOgCEdAZq1UIok9KVsuM/edit) |
@@ -72,5 +72,5 @@ Detail perintah Git lengkap ada di **[CONTRIBUTING.md](./CONTRIBUTING.md)**.
 
 ## 6. Mulai Cepat (5 Menit)
 1. Baca **[SETUP.md](./SETUP.md)** untuk install Laragon/MySQL + buat DB `chronodesk_db` + jalankan `backend/` dan `frontend/`.
-2. Buka **[Figma Design](https://www.figma.com/design/cZf2sdcEFMLXyMUBIwfaIF)** & **[Flowchart FigJam](https://www.figma.com/board/Wi0KKYBakVGtWNTSnQg6m6)**.
+2. Buka **[Figma Design](https://www.figma.com/design/yoWFAvrbxjTMOaJ3M2qAOE)** & **[Flowchart FigJam](https://www.figma.com/board/Wi0KKYBakVGtWNTSnQg6m6)**.
 3. Cek tab namamu di **[Google Sheets Task](https://docs.google.com/spreadsheets/d/1CbxK-vK-pg3SZxLYLF1Ru57uOgCEdAZq1UIok9KVsuM/edit)**, buat branch dari `dev/frontend`, `dev/backend`, atau `dev/ai-agents`, dan mulai kerjakan!
