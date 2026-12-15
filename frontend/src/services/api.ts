@@ -1,0 +1,31 @@
+import axios from 'axios';
+
+export const apiClient = axios.create({
+  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api/v1',
+  timeout: 15_000,
+  headers: {
+    Accept: 'application/json',
+    'Content-Type': 'application/json',
+  },
+});
+
+apiClient.interceptors.request.use((config) => {
+  const token = localStorage.getItem('chronodesk_token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+export interface HealthResponse {
+  status: string;
+  app: string;
+  version: string;
+  demo_mode: boolean;
+  timestamp: string;
+}
+
+export async function fetchApiHealth(): Promise<HealthResponse> {
+  const response = await apiClient.get<HealthResponse>('/health');
+  return response.data;
+}

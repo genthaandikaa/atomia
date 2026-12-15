@@ -24,6 +24,7 @@ yarn-error.log*
 
 # PHP / Laravel Backend
 backend/vendor/
+backend/database/*.sqlite
 backend/public/build/
 backend/public/hot
 backend/public/storage

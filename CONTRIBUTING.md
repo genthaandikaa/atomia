@@ -1,61 +1,89 @@
-# Panduan Kolaborasi & Alur Git Tim
+# Panduan Kolaborasi & Strategi 5 Branch Git
 
-Panduan singkat ini memastikan seluruh tim (**Gentha, Rizam, Ridho, Juna**) dapat bekerja paralel dengan aman, rapi, dan tanpa konflik kode.
-
----
-
-## 1. Clone Repositori Pertama Kali
-
-```bash
-git clone https://github.com/genthaandikaa/atomia.git
-cd atomia
-```
+Panduan ini mengatur struktur branch dan alur kerja seluruh tim (**Gentha, Rizam, Ridho, Juna**) — termasuk pemisahan khusus untuk pengembangan **Frontend (`fe`)**, **Backend (`be`)**, dan **AI Agent/Eksperimen AI (`ai`)** — agar kode tidak pernah saling menimpa atau merusak cabang utama.
 
 ---
 
-## 2. Alur Kerja Harian (Wajib Ikuti)
+## 1. Struktur 5 Branch Utama
 
-**Aturan Emas:** Dilarang *push* langsung ke branch `main`. Setiap task dikerjakan di branch terpisah sesuai ID task di Google Sheets.
-
-### Langkah 1 — Ambil Kode Terbaru dari `main`
-```bash
-git checkout main
-git pull origin main
+```mermaid
+flowchart LR
+    featFe["feat/fe-RD-10-button"] --> fe["fe (Frontend React TSX)"]
+    featBe["feat/be-RZ-08-attendance"] --> be["be (Backend Laravel & DB)"]
+    featAi["feat/ai-G-21-planner-agent"] --> ai["ai (AI 9Router, Bot & Git Sync)"]
+    fe --> dev["development (Integration & QA)"]
+    be --> dev
+    ai --> dev
+    dev --> main["main (Production / Final Lomba)"]
 ```
 
-### Langkah 2 — Buat Branch Baru Sesuai ID Task
-Gunakan format `feat/<ID>-<nama-singkat>` atau `fix/<ID>-<nama-singkat>`:
+| Branch | Peruntukan | Siapa yang Merge ke Sini? | Aturan Ketat |
+|---|---|---|---|
+| **`main`** | **Production / Final Release** (versi stabil siap demo & submit lomba) | Gentha *(setelah lulus QA di `development`)* | **DILARANG push langsung!** Hanya menerima PR dari `development`. |
+| **`development`** | **Integration / Staging** (gabungan `fe` + `be` + `ai` untuk testing end-to-end) | Gentha / Rizam | Harus lulus `npm run build` & `php artisan test`. |
+| **`fe`** | **Frontend React TSX** (komponen UI, halaman, form, styling Tailwind v4) | PR dari `feat/fe-*` | Khusus perubahan di dalam folder `frontend/`. |
+| **`be`** | **Backend Laravel & MySQL** (migrasi, seeder, HRIS, CRUD API, KPI) | PR dari `feat/be-*` | Khusus perubahan di dalam folder `backend/`. |
+| **`ai`** | **AI Agent, 9Router, Bot & Eksperimen AI** (6 AI Agents, prompt, scheduler 04:00/17:00, Telegram/WA Bot, GitHub/GitLab webhook, serta kode eksperimen yang banyak digenerate AI) | PR dari `feat/ai-*` | Mengisolasi fitur AI & kode eksperimen AI agar tidak mengganggu stabilitas `fe` dan `be`. |
+
+---
+
+## 2. Alur Kerja Harian (Langkah demi Langkah)
+
+### Langkah 1 — Pastikan Base Branch Kamu Paling Baru
+Pilih base branch sesuai task (`fe`, `be`, atau `ai`):
 ```bash
-git checkout -b feat/RD-10-button-component
-# atau
-git checkout -b feat/JN-07-modal-absensi
-# atau
-git checkout -b feat/RZ-08-api-attendance
+# Contoh untuk task Frontend (Ridho / Juna / Rizam)
+git checkout fe
+git pull origin fe
+
+# Contoh untuk task Backend (Rizam / Gentha)
+git checkout be
+git pull origin be
+
+# Contoh untuk task AI Agent / Bot / Eksperimen AI
+git checkout ai
+git pull origin ai
 ```
 
-### Langkah 3 — Kerjakan Task & Commit dengan Pesan Jelas
+### Langkah 2 — Buat Feature Branch Sesuai ID Task di Google Sheets
+Format nama branch: `feat/<track>-<ID>-<nama-singkat>` atau `fix/<track>-<ID>-<nama-singkat>`:
+```bash
+git checkout -b feat/fe-RD-10-button-component
+# atau
+git checkout -b feat/fe-JN-07-modal-absensi
+# atau
+git checkout -b feat/be-RZ-08-api-attendance
+# atau
+git checkout -b feat/ai-G-21-planner-agent
+```
+
+### Langkah 3 — Kerjakan Task, Tes Lokal & Commit
 ```bash
 git status
 git add .
-git commit -m "feat(ui): tambah komponen Button dengan loading state (RD-10)"
+git commit -m "feat(fe): buat komponen Button dengan loading state (RD-10)"
 ```
 
-### Langkah 4 — Push Branch & Buka Pull Request (PR)
+### Langkah 4 — Push Branch & Buka Pull Request ke Target Branch yang Benar
 ```bash
-git push -u origin feat/RD-10-button-component
+git push -u origin feat/fe-RD-10-button-component
 ```
-Setelah itu buka [github.com/genthaandikaa/atomia](https://github.com/genthaandikaa/atomia), klik tombol **Compare & pull request**, isi checklist PR, lalu tag reviewer sesuai kolom **Reviewer** di Google Sheets.
+Lalu buka [github.com/genthaandikaa/atomia](https://github.com/genthaandikaa/atomia):
+1. Klik **Compare & pull request**.
+2. **PENTING:** Ubah **base branch** dari `main` menjadi branch track-mu (**`fe`**, **`be`**, atau **`ai`**)!
+3. Isi template PR (ID Task, ringkasan, dan screenshot bila mengubah UI).
+4. Tag reviewer sesuai kolom **Reviewer** di Google Sheets.
 
 ### Langkah 5 — Update Status di Google Sheets
-* Mulai kerja → ubah Status ke **`In Progress`**
+* Mulai dikerjakan → ubah Status ke **`In Progress`**
 * Sudah buka PR → ubah Status ke **`Review`**
-* Sudah di-merge ke `main` → ubah Status ke **`Done`**
+* Sudah di-merge → ubah Status ke **`Done`**
 
 ---
 
-## 3. Standar Kode Singkat (Mengacu pada `AGENTS.md`)
-1. **Jangan commit file `.env` atau API Key** (9Router, Telegram Bot, WhatsApp, GitHub/GitLab token hanya disimpan di `.env` lokal masing-masing).
-2. **Jangan tinggalkan debug code** (`console.log`, `dd()`, `dump()`, `var_dump`).
-3. **TypeScript ketat:** Hindari `as any` dan `@ts-ignore`.
-4. **UI konsisten:** Ikuti warna resmi (`#0F4C5C` Deep Petrol Teal & `#F8F7F4` Warm Alabaster), hindari gradasi ungu/neon generik, dan pastikan setiap input form memiliki `<label>` yang jelas.
-5. **Jika stuck > 2 jam:** Langsung kabari di grup tim — lebih cepat diskusi bersama daripada menahan kendala sendiri.
+## 3. Aturan Khusus Kerja dengan AI Coding Assistant
+1. Jalankan `npx --yes skills install` di root proyek agar 13 skill anti-slop aktif (lihat [SETUP.md](./SETUP.md)).
+2. Pastikan AI membaca [AGENTS.md](./AGENTS.md) sebelum membuat kode baru agar tidak ada `as any`, `console.log`, `dd()`, atau desain ungu neon generik.
+3. **Wajib review & tes lokal** semua kode hasil AI sebelum membuka Pull Request.
+4. Jika bereksperimen dengan fitur AI besar atau *refactor* yang berisiko, kerjakan di branch **`ai`** (`feat/ai-*`) agar `fe` dan `be` tetap aman.
+5. **JANGAN PERNAH commit file `.env`** atau API Key (9Router, Telegram, WhatsApp, GitHub/GitLab).
