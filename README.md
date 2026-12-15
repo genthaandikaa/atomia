@@ -35,11 +35,12 @@ Sistem manajemen operasional perusahaan lengkap (**HRIS + Project Management + M
 
 ---
 
-## 3. Strategi 5 Branch Git (Standar Industri — Gitflow)
+## 3. Strategi Branch Git (Standar Industri — Gitflow)
 
 | Branch | Fungsi | Target PR |
 |---|---|---|
-| `main` | **Production / Final Lomba** (stabil siap demo & submit) | Merge dari `develop` saja |
+| `production` | **Final Release Bundle** *(bersih: hanya `backend/`, `frontend/`, `README.md`, `.gitignore` — siap submit/deploy)* | Release akhir dari `main` |
+| `main` | **Master Repository** (kode stabil + dokumentasi lengkap tim & PRD) | Merge dari `develop` saja |
 | `develop` | **Integration / Staging** (gabungan semua track untuk QA) | Merge dari `dev/frontend`, `dev/backend`, `dev/ai-agents` |
 | `dev/frontend` | **Frontend Integration** (React 19 TSX, komponen, halaman, form) | PR dari `feat/frontend/<ID>-<slug>` |
 | `dev/backend` | **Backend Integration** (Laravel 13 API, MySQL, HRIS, CRUD) | PR dari `feat/backend/<ID>-<slug>` |
