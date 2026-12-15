@@ -19,7 +19,8 @@ flowchart LR
 
 | Branch | Peruntukan | Aturan Merge & Perlindungan |
 |---|---|---|
-| **`main`** | **Production / Final Release** (stabil siap demo & submit lomba) | **Protected.** Dilarang push langsung; hanya menerima Pull Request dari `develop` (atau `hotfix/*`). |
+| **`production`** | **Final Submission / Deploy Bundle** (hanya `backend/`, `frontend/`, `README.md`, `.gitignore` tanpa file internal tim) | **Protected.** Di-release bersih dari `main` saat proyek siap demo/submit. |
+| **`main`** | **Master Stabil** (kode stabil + PRD, panduan tim & guardrails) | **Protected.** Hanya menerima Pull Request dari `develop` (atau `hotfix/*`). |
 | **`develop`** | **Integration / Staging** (gabungan semua track untuk E2E QA) | Menerima PR dari `dev/frontend`, `dev/backend`, dan `dev/ai-agents`. Wajib lulus `npm run build` & `php artisan test`. |
 | **`dev/frontend`** | **Frontend Integration** (`frontend/` — React 19 TSX, Tailwind v4) | Menerima PR dari `feat/frontend/<ID>-<slug>` dan `fix/frontend/<ID>-<slug>`. |
 | **`dev/backend`** | **Backend Integration** (`backend/` — Laravel 13 API, MySQL, HRIS) | Menerima PR dari `feat/backend/<ID>-<slug>` dan `fix/backend/<ID>-<slug>`. |
