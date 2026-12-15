@@ -78,7 +78,7 @@ export function App() {
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-2 rounded-lg border border-border bg-canvas px-3 py-1.5 font-mono text-xs text-ink-secondary">
               <GitBranch className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
-              main / development / fe / be / ai
+              main · develop · dev/frontend · dev/backend · dev/ai-agents
             </span>
 
             {apiState.status === 'online' && (

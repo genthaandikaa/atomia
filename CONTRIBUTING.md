@@ -1,6 +1,6 @@
-# Panduan Kolaborasi & Strategi 5 Branch Git
+# Panduan Kolaborasi & Strategi Branch Git (Standar Industri)
 
-Panduan ini mengatur struktur branch dan alur kerja seluruh tim (**Gentha, Rizam, Ridho, Juna**) — termasuk pemisahan khusus untuk pengembangan **Frontend (`fe`)**, **Backend (`be`)**, dan **AI Agent/Eksperimen AI (`ai`)** — agar kode tidak pernah saling menimpa atau merusak cabang utama.
+ChronoDesk menerapkan **Enterprise Gitflow dengan Track Isolation** agar seluruh tim (**Gentha, Rizam, Ridho, Juna**) dapat mengembangkan **Frontend**, **Backend**, dan **AI Agents** secara paralel tanpa konflik maupun merusak *branch production*.
 
 ---
 
@@ -8,74 +8,78 @@ Panduan ini mengatur struktur branch dan alur kerja seluruh tim (**Gentha, Rizam
 
 ```mermaid
 flowchart LR
-    featFe["feat/fe-RD-10-button"] --> fe["fe (Frontend React TSX)"]
-    featBe["feat/be-RZ-08-attendance"] --> be["be (Backend Laravel & DB)"]
-    featAi["feat/ai-G-21-planner-agent"] --> ai["ai (AI 9Router, Bot & Git Sync)"]
-    fe --> dev["development (Integration & QA)"]
-    be --> dev
-    ai --> dev
-    dev --> main["main (Production / Final Lomba)"]
+    featFe["feat/frontend/RD-10-button"] --> devFe["dev/frontend"]
+    featBe["feat/backend/RZ-08-attendance"] --> devBe["dev/backend"]
+    featAi["feat/ai/G-21-planner-agent"] --> devAi["dev/ai-agents"]
+    devFe --> develop["develop (Integration & Staging)"]
+    devBe --> develop
+    devAi --> develop
+    develop --> main["main (Production / Final Release)"]
 ```
 
-| Branch | Peruntukan | Siapa yang Merge ke Sini? | Aturan Ketat |
-|---|---|---|---|
-| **`main`** | **Production / Final Release** (versi stabil siap demo & submit lomba) | Gentha *(setelah lulus QA di `development`)* | **DILARANG push langsung!** Hanya menerima PR dari `development`. |
-| **`development`** | **Integration / Staging** (gabungan `fe` + `be` + `ai` untuk testing end-to-end) | Gentha / Rizam | Harus lulus `npm run build` & `php artisan test`. |
-| **`fe`** | **Frontend React TSX** (komponen UI, halaman, form, styling Tailwind v4) | PR dari `feat/fe-*` | Khusus perubahan di dalam folder `frontend/`. |
-| **`be`** | **Backend Laravel & MySQL** (migrasi, seeder, HRIS, CRUD API, KPI) | PR dari `feat/be-*` | Khusus perubahan di dalam folder `backend/`. |
-| **`ai`** | **AI Agent, 9Router, Bot & Eksperimen AI** (6 AI Agents, prompt, scheduler 04:00/17:00, Telegram/WA Bot, GitHub/GitLab webhook, serta kode eksperimen yang banyak digenerate AI) | PR dari `feat/ai-*` | Mengisolasi fitur AI & kode eksperimen AI agar tidak mengganggu stabilitas `fe` dan `be`. |
+| Branch | Peruntukan | Aturan Merge & Perlindungan |
+|---|---|---|
+| **`main`** | **Production / Final Release** (stabil siap demo & submit lomba) | **Protected.** Dilarang push langsung; hanya menerima Pull Request dari `develop` (atau `hotfix/*`). |
+| **`develop`** | **Integration / Staging** (gabungan semua track untuk E2E QA) | Menerima PR dari `dev/frontend`, `dev/backend`, dan `dev/ai-agents`. Wajib lulus `npm run build` & `php artisan test`. |
+| **`dev/frontend`** | **Frontend Integration** (`frontend/` — React 19 TSX, Tailwind v4) | Menerima PR dari `feat/frontend/<ID>-<slug>` dan `fix/frontend/<ID>-<slug>`. |
+| **`dev/backend`** | **Backend Integration** (`backend/` — Laravel 13 API, MySQL, HRIS) | Menerima PR dari `feat/backend/<ID>-<slug>` dan `fix/backend/<ID>-<slug>`. |
+| **`dev/ai-agents`** | **AI Agents & Integrations** (9Router 6 Agents, Prompt, Scheduler 04:00/17:00, Bot Telegram/WA, GitHub/GitLab Sync & eksperimen AI) | Menerima PR dari `feat/ai/<ID>-<slug>` dan `fix/ai/<ID>-<slug>`. Mengisolasi eksperimen & kode AI agar tidak mengganggu `dev/frontend` & `dev/backend`. |
+
+### Konvensi Penamaan Branch Tambahan (Conventional Branches)
+* Fitur baru: `feat/<track>/<ID>-<slug>` → contoh: `feat/frontend/RD-10-button-component`, `feat/backend/RZ-08-attendance-api`, `feat/ai/G-21-planner-agent`
+* Perbaikan bug: `fix/<track>/<ID>-<slug>` → contoh: `fix/frontend/JN-20-modal-scroll`
+* Dokumentasi: `docs/<slug>` → contoh: `docs/user-guide-hrd`
+* Perbaikan darurat production: `hotfix/<slug>` → merge ke `main` & `develop`
 
 ---
 
 ## 2. Alur Kerja Harian (Langkah demi Langkah)
 
-### Langkah 1 — Pastikan Base Branch Kamu Paling Baru
-Pilih base branch sesuai task (`fe`, `be`, atau `ai`):
+### Langkah 1 — Tarik Update Terbaru dari Branch Track-mu
 ```bash
-# Contoh untuk task Frontend (Ridho / Juna / Rizam)
-git checkout fe
-git pull origin fe
+# Untuk task Frontend (UI, komponen, halaman, form)
+git checkout dev/frontend
+git pull origin dev/frontend
 
-# Contoh untuk task Backend (Rizam / Gentha)
-git checkout be
-git pull origin be
+# Untuk task Backend (migrasi, model, controller, API)
+git checkout dev/backend
+git pull origin dev/backend
 
-# Contoh untuk task AI Agent / Bot / Eksperimen AI
-git checkout ai
-git pull origin ai
+# Untuk task AI Agents, Bot, Git Sync & eksperimen AI
+git checkout dev/ai-agents
+git pull origin dev/ai-agents
 ```
 
 ### Langkah 2 — Buat Feature Branch Sesuai ID Task di Google Sheets
-Format nama branch: `feat/<track>-<ID>-<nama-singkat>` atau `fix/<track>-<ID>-<nama-singkat>`:
 ```bash
-git checkout -b feat/fe-RD-10-button-component
+git checkout -b feat/frontend/RD-10-button-component
 # atau
-git checkout -b feat/fe-JN-07-modal-absensi
+git checkout -b feat/frontend/JN-07-modal-absensi
 # atau
-git checkout -b feat/be-RZ-08-api-attendance
+git checkout -b feat/backend/RZ-08-attendance-api
 # atau
-git checkout -b feat/ai-G-21-planner-agent
+git checkout -b feat/ai/G-21-planner-agent
 ```
 
-### Langkah 3 — Kerjakan Task, Tes Lokal & Commit
+### Langkah 3 — Kerjakan Task, Tes Lokal & Commit (Conventional Commits)
 ```bash
 git status
 git add .
-git commit -m "feat(fe): buat komponen Button dengan loading state (RD-10)"
+git commit -m "feat(frontend): tambah komponen Button dengan loading state (RD-10)"
 ```
 
 ### Langkah 4 — Push Branch & Buka Pull Request ke Target Branch yang Benar
 ```bash
-git push -u origin feat/fe-RD-10-button-component
+git push -u origin feat/frontend/RD-10-button-component
 ```
-Lalu buka [github.com/genthaandikaa/atomia](https://github.com/genthaandikaa/atomia):
+Buka [github.com/genthaandikaa/atomia](https://github.com/genthaandikaa/atomia):
 1. Klik **Compare & pull request**.
-2. **PENTING:** Ubah **base branch** dari `main` menjadi branch track-mu (**`fe`**, **`be`**, atau **`ai`**)!
+2. **PENTING:** Ubah **base branch** dari `main` ke branch track-mu (**`dev/frontend`**, **`dev/backend`**, atau **`dev/ai-agents`**).
 3. Isi template PR (ID Task, ringkasan, dan screenshot bila mengubah UI).
 4. Tag reviewer sesuai kolom **Reviewer** di Google Sheets.
 
 ### Langkah 5 — Update Status di Google Sheets
-* Mulai dikerjakan → ubah Status ke **`In Progress`**
+* Mulai kerja → ubah Status ke **`In Progress`**
 * Sudah buka PR → ubah Status ke **`Review`**
 * Sudah di-merge → ubah Status ke **`Done`**
 
@@ -83,7 +87,7 @@ Lalu buka [github.com/genthaandikaa/atomia](https://github.com/genthaandikaa/ato
 
 ## 3. Aturan Khusus Kerja dengan AI Coding Assistant
 1. Jalankan `npx --yes skills install` di root proyek agar 13 skill anti-slop aktif (lihat [SETUP.md](./SETUP.md)).
-2. Pastikan AI membaca [AGENTS.md](./AGENTS.md) sebelum membuat kode baru agar tidak ada `as any`, `console.log`, `dd()`, atau desain ungu neon generik.
-3. **Wajib review & tes lokal** semua kode hasil AI sebelum membuka Pull Request.
-4. Jika bereksperimen dengan fitur AI besar atau *refactor* yang berisiko, kerjakan di branch **`ai`** (`feat/ai-*`) agar `fe` dan `be` tetap aman.
-5. **JANGAN PERNAH commit file `.env`** atau API Key (9Router, Telegram, WhatsApp, GitHub/GitLab).
+2. Pastikan AI membaca [AGENTS.md](./AGENTS.md) sebelum menulis kode baru (nol `as any`, nol `console.log`/`dd()`, nol palet ungu neon AI).
+3. **Wajib review & tes lokal** seluruh kode hasil AI sebelum membuka Pull Request.
+4. Gunakan branch **`dev/ai-agents`** (`feat/ai/*`) untuk fitur AI maupun eksperimen besar agar track lain tetap stabil.
+5. **DILARANG keras commit file `.env`** atau kredensial API.

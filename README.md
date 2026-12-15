@@ -30,20 +30,20 @@ Sistem manajemen operasional perusahaan lengkap (**HRIS + Project Management + M
 | **Master PRD v2.1 (Single Source of Truth)** | Spesifikasi lengkap fitur, 51 tabel MySQL, 6 AI Agents, API contract & UI Tokens | [docs/prd/chronodesk-master-prd.md](./docs/prd/chronodesk-master-prd.md) |
 | **Pembagian Task 1-per-1 (Google Sheets)** | 126 task spesifik per anggota tim, jadwal harian 15 Des – 5 Jan, & tracker | [Buka Google Sheets](https://docs.google.com/spreadsheets/d/1CbxK-vK-pg3SZxLYLF1Ru57uOgCEdAZq1UIok9KVsuM/edit) |
 | **Panduan Setup Lokal (Laragon/Node/DB)** | Langkah lengkap setelah `git clone` sampai Backend & Frontend berjalan | [SETUP.md](./SETUP.md) |
-| **Strategi 5 Branch Git & PR** | Aturan branch `main`, `development`, `fe`, `be`, `ai` + alur kerja AI | [CONTRIBUTING.md](./CONTRIBUTING.md) |
+| **Strategi 5 Branch Git & PR** | Aturan branch `main`, `develop`, `dev/frontend`, `dev/backend`, `dev/ai-agents` | [CONTRIBUTING.md](./CONTRIBUTING.md) |
 | **Standar Coding & Anti-Slop** | Aturan wajib kode bersih (React TSX, Laravel, MySQL, WCAG, zero slop) | [AGENTS.md](./AGENTS.md) |
 
 ---
 
-## 3. Strategi 5 Branch Git (Ringkas)
+## 3. Strategi 5 Branch Git (Standar Industri — Gitflow)
 
 | Branch | Fungsi | Target PR |
 |---|---|---|
-| `main` | **Production / Final Lomba** (stabil siap demo & submit) | Merge dari `development` saja |
-| `development` | **Integration / Staging** (gabungan semua fitur untuk QA) | Merge dari `fe`, `be`, `ai` |
-| `fe` | **Frontend React TSX** (UI, komponen, halaman, form) | PR dari `feat/fe-<ID>-<nama>` |
-| `be` | **Backend Laravel & MySQL** (migrasi, HRIS, API CRUD) | PR dari `feat/be-<ID>-<nama>` |
-| `ai` | **AI Agents, Bot, Git Sync & Eksperimen AI** (9Router, Prompt, Bot) | PR dari `feat/ai-<ID>-<nama>` |
+| `main` | **Production / Final Lomba** (stabil siap demo & submit) | Merge dari `develop` saja |
+| `develop` | **Integration / Staging** (gabungan semua track untuk QA) | Merge dari `dev/frontend`, `dev/backend`, `dev/ai-agents` |
+| `dev/frontend` | **Frontend Integration** (React 19 TSX, komponen, halaman, form) | PR dari `feat/frontend/<ID>-<slug>` |
+| `dev/backend` | **Backend Integration** (Laravel 13 API, MySQL, HRIS, CRUD) | PR dari `feat/backend/<ID>-<slug>` |
+| `dev/ai-agents` | **AI & Integrations Track** (9Router 6 Agents, Bot, Git Sync & eksperimen AI) | PR dari `feat/ai/<ID>-<slug>` |
 
 Detail perintah Git lengkap ada di **[CONTRIBUTING.md](./CONTRIBUTING.md)**.
 
@@ -73,4 +73,4 @@ Detail perintah Git lengkap ada di **[CONTRIBUTING.md](./CONTRIBUTING.md)**.
 ## 6. Mulai Cepat (5 Menit)
 1. Baca **[SETUP.md](./SETUP.md)** untuk install Laragon/MySQL + buat DB `chronodesk_db` + jalankan `backend/` dan `frontend/`.
 2. Buka **[Figma Design](https://www.figma.com/design/cZf2sdcEFMLXyMUBIwfaIF)** & **[Flowchart FigJam](https://www.figma.com/board/Wi0KKYBakVGtWNTSnQg6m6)**.
-3. Cek tab namamu di **[Google Sheets Task](https://docs.google.com/spreadsheets/d/1CbxK-vK-pg3SZxLYLF1Ru57uOgCEdAZq1UIok9KVsuM/edit)**, buat branch dari `fe` / `be` / `ai`, dan mulai kerjakan!
+3. Cek tab namamu di **[Google Sheets Task](https://docs.google.com/spreadsheets/d/1CbxK-vK-pg3SZxLYLF1Ru57uOgCEdAZq1UIok9KVsuM/edit)**, buat branch dari `dev/frontend`, `dev/backend`, atau `dev/ai-agents`, dan mulai kerjakan!

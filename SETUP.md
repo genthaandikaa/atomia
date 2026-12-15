@@ -33,10 +33,10 @@ cd atomia
 ```
 
 Pilih branch dasar sesuai area pekerjaanmu (detail lengkap ada di [CONTRIBUTING.md](./CONTRIBUTING.md)):
-* **Frontend (UI/Halaman/Form):** `git checkout fe`
-* **Backend (API/Database/HRIS):** `git checkout be`
-* **AI Agent & Integrasi (9Router/Bot/GitHub):** `git checkout ai`
-* **Gabungan / Staging:** `git checkout development`
+* **Frontend (UI/Halaman/Form):** `git checkout dev/frontend`
+* **Backend (API/Database/HRIS):** `git checkout dev/backend`
+* **AI Agent & Integrasi (9Router/Bot/GitHub):** `git checkout dev/ai-agents`
+* **Integration / Staging:** `git checkout develop`
 
 ---
 
