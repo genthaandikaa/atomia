@@ -17,6 +17,13 @@ export interface LeaveRequestInput {
   attachment: File | null;
 }
 
+export interface OvertimeRequestInput {
+  work_date: string;
+  start_time: string;
+  end_time: string;
+  reason: string;
+}
+
 export async function fetchTodayAttendance(): Promise<AttendanceRecord> {
   const response = await apiClient.get<AttendanceRecord>('/attendances/today');
   return response.data;
@@ -46,4 +53,8 @@ export async function submitLeaveRequest(input: LeaveRequestInput): Promise<void
   if (input.attachment) body.append('attachment', input.attachment);
 
   await apiClient.post('/leaves', body, { headers: { 'Content-Type': 'multipart/form-data' } });
+}
+
+export async function submitOvertimeRequest(input: OvertimeRequestInput): Promise<void> {
+  await apiClient.post('/overtimes', input);
 }
