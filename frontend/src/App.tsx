@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Activity, Bot, CheckCircle2, Clock, GitBranch, ShieldCheck } from 'lucide-react';
 import { BRAND } from '@/config/brand.config';
 import { fetchApiHealth, type HealthResponse } from '@/services/api';
+import { HrisSection } from '@/features/hris/HrisSection';
 
 type ConnectionState =
   | { status: 'checking' }
@@ -142,6 +143,8 @@ export function App() {
             })}
           </div>
         </section>
+
+        <HrisSection />
       </main>
     </div>
   );
