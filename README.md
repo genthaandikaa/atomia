@@ -32,6 +32,7 @@ Sistem manajemen operasional perusahaan lengkap (**HRIS + Project Management + M
 | **Panduan Setup Lokal (Laragon/Node/DB)** | Langkah lengkap setelah `git clone` sampai Backend & Frontend berjalan | [SETUP.md](./SETUP.md) |
 | **Strategi 5 Branch Git & PR** | Aturan branch `main`, `develop`, `dev/frontend`, `dev/backend`, `dev/ai-agents` | [CONTRIBUTING.md](./CONTRIBUTING.md) |
 | **Standar Coding & Anti-Slop** | Aturan wajib kode bersih (React TSX, Laravel, MySQL, WCAG, zero slop) | [AGENTS.md](./AGENTS.md) |
+| **SOP Frontend & Backend** | Struktur folder, separation of concerns, state management, aturan API & PR | [Bagian 7](#7-standar-pengembangan-sop--wajib-diikuti) |
 
 ---
 
@@ -51,7 +52,8 @@ Detail perintah Git lengkap ada di **[CONTRIBUTING.md](./CONTRIBUTING.md)**.
 
 ## 4. Tech Stack & Struktur Monorepo
 
-* **Frontend (`frontend/`):** React 19 + TypeScript (`.tsx`, strict) + Vite + Tailwind CSS v4 + Recharts + Lucide Icons
+* **Frontend (`frontend/`):** React 19 + TypeScript (`.tsx`, strict) + Vite + React Router + Tailwind CSS v4 + Axios + Recharts + Lucide Icons + Oxlint
+* **Wajib per SOP (belum terpasang):** TanStack Query, React Hook Form + zod, Zustand, Shadcn UI
 * **Backend (`backend/`):** Laravel 13 API (PHP 8.4) + Laravel Sanctum + Granular RBAC + Scheduler (`04:00` & `17:00`) + Queue Worker
 * **Database:** MySQL InnoDB (`utf8mb4_unicode_ci`, **51 Tabel Domain**, dikelola via **phpMyAdmin** — `chronodesk_db`)
 * **AI Engine:** **9Router Multi-LLM Server** (6 Spesialis Agen + Primary/Fallback + Prompt Versioning + Long-Term Memory)
@@ -74,3 +76,289 @@ Detail perintah Git lengkap ada di **[CONTRIBUTING.md](./CONTRIBUTING.md)**.
 1. Baca **[SETUP.md](./SETUP.md)** untuk install Laragon/MySQL + buat DB `chronodesk_db` + jalankan `backend/` dan `frontend/`.
 2. Buka **[Figma Design](https://www.figma.com/design/yoWFAvrbxjTMOaJ3M2qAOE)** & **[Flowchart FigJam](https://www.figma.com/board/Wi0KKYBakVGtWNTSnQg6m6)**.
 3. Cek tab namamu di **[Google Sheets Task](https://docs.google.com/spreadsheets/d/1CbxK-vK-pg3SZxLYLF1Ru57uOgCEdAZq1UIok9KVsuM/edit)**, buat branch dari `dev/frontend`, `dev/backend`, atau `dev/ai-agents`, dan mulai kerjakan!
+
+---
+
+## 7. Standar Pengembangan (SOP) — Wajib Diikuti
+
+Diadaptasi dari **[SOP Getskill](https://docs.google.com/document/d/1w27fmygyF90zjOkYU7qJ3tgKJo1x_LcWfDIcQbfnk1A/edit)** (Frontend & Backend). SOP frontend aslinya ditulis untuk Next.js, sedangkan proyek ini memakai **React 19 + Vite**, sehingga aturan khusus Next.js diganti padanannya (lihat 7.11).
+
+> Aturan ringkas untuk AI coding assistant ada di [AGENTS.md](./AGENTS.md). Jika salah satu diubah, perbarui juga yang lain.
+
+## Frontend
+
+### 7.1 Arsitektur & Separation of Concerns
+
+Arsitektur **Feature-Based**. Setiap fitur punya folder sendiri, sehingga perubahan satu fitur tidak merusak fitur lain.
+
+| Layer | Folder | Tanggung Jawab |
+|---|---|---|
+| App | `src/app`, `src/providers`, `src/middleware` | Route, halaman, provider, layout, route guard |
+| Feature | `src/features` | Business logic, integrasi API, komponen fitur, hooks, validasi, types |
+| Shared | `src/shared` | Komponen, hooks, utils, constants, dan types yang reusable |
+| Public | `frontend/public` | Image, SVG, icon, font |
+
+Kode yang dipakai **2 fitur atau lebih** dipindahkan ke `src/shared`.
+
+```text
+frontend/src/
+├── app/            # router, pages, layouts
+├── features/       # attendance, tasks, projects, reports, ...
+├── shared/
+│   ├── components/ # ui/ (Shadcn), form/
+│   ├── config/     # env.ts, brand.config.ts
+│   ├── constants/
+│   ├── hooks/
+│   ├── lib/
+│   ├── services/   # api.ts (instance Axios)
+│   ├── types/
+│   └── utils/      # error-handler.ts
+├── providers/
+├── middleware/
+└── styles/
+```
+
+### 7.2 Standar Pembuatan Feature Baru
+
+Buat folder hanya jika memang dibutuhkan. `index.ts` **wajib** ada.
+
+```text
+features/tasks/
+├── api/          # berkomunikasi dengan backend
+├── components/   # UI khusus fitur
+├── hooks/        # query, mutation, state bisnis
+├── validation/   # schema zod (jika ada form)
+├── types/        # request, response, domain model
+├── services/     # mapping & kalkulasi data
+├── constants/
+├── utils/        # helper khusus fitur ini
+└── index.ts      # public API fitur
+```
+
+### 7.3 Aturan Pages & Routing
+
+Routing memakai **React Router**. File di `app/pages` hanya untuk: routing, metadata, dan memanggil komponen.
+
+```tsx
+// BOLEH
+import { TaskList } from '@/features/tasks';
+
+export function TasksPage() {
+  return (
+    <>
+      <title>Tugas Harian</title>
+      <TaskList />
+    </>
+  );
+}
+```
+
+**Tidak boleh** ada business logic, `axios`, atau pengolahan data di file page.
+
+### 7.4 Components, API, Import & Barrel Export
+
+* Komponen khusus satu fitur: `features/<nama>/components`. Komponen lintas fitur: `shared/components/ui`.
+* 1 komponen = 1 tanggung jawab. Lebih dari **200 baris**, pertimbangkan dipecah.
+* Semua request API berada di `features/<nama>/api`. **Dilarang** memanggil `axios` langsung dari page.
+* Admin, HRD, PM, dan karyawan yang memakai endpoint sama wajib memakai hook yang sama (misal `useTasks()` dari `features/tasks`).
+* Wajib memakai path alias `@/`, bukan `../../..`.
+* **Dilarang cross-feature import** ke file internal. Akses fitur lain hanya lewat `index.ts`.
+
+```ts
+// features/projects/index.ts
+export { useProjects } from './hooks/useProjects';
+export type { Project } from './types/project.type';
+
+// BENAR
+import { useProjects } from '@/features/projects';
+// SALAH
+import { useProjects } from '@/features/projects/hooks/useProjects';
+```
+
+### 7.5 Aturan Penamaan
+
+| Jenis | Style | Contoh |
+|---|---|---|
+| Component | PascalCase, nama file = nama komponen | `LoginPage.tsx` |
+| Hook | camelCase, prefix `use` | `useTasks.ts` |
+| API | camelCase + `.api` | `getTasks.api.ts` |
+| Service | kebab/camelCase + `.service` | `task.service.ts` |
+| Type | kebab-case + `.type` | `auth-response.type.ts` |
+| Schema | kebab-case + `.schema` | `login.schema.ts` |
+| Constant | kebab-case | `dashboard-route.ts` |
+| Enum | PascalCase, ditulis sebagai objek `as const` (`enum` ditolak oleh `erasableSyntaxOnly`) | `TaskStatus.ts` |
+| Folder | kebab-case | `daily-report` |
+| Variable | camelCase | `pendingReviews` |
+
+### 7.6 State Management
+
+`useState` adalah **pilihan terakhir**. Tentukan jenis state lebih dulu:
+
+| Pertanyaan | Gunakan |
+|---|---|
+| Data dari API? (server state) | **TanStack Query**, jangan `useState` + `useEffect` |
+| Data form? | **React Hook Form + zod** |
+| Dipakai lintas halaman? (global state) | **Zustand** |
+| Bisa dihitung dari data lain? (derived) | Hitung langsung atau `useMemo`, jangan buat state baru |
+| Hanya UI lokal satu komponen? | `useState` |
+
+```tsx
+// BENAR
+const overdueTasks = tasks.filter((task) => task.isOverdue);
+// SALAH
+const [overdueTasks, setOverdueTasks] = useState<Task[]>([]);
+```
+
+* `GET` memakai `useQuery`; `POST`, `PUT`, `PATCH`, `DELETE` memakai `useMutation`.
+* Setelah mutation berhasil **wajib** `queryClient.invalidateQueries(...)` atau `queryClient.setQueryData(...)`.
+* Semua form memakai React Hook Form + zod, dengan input reusable di `shared/components/form/`.
+
+### 7.7 TypeScript & Environment
+
+* Semua request dan response API wajib punya `type`/`interface` sesuai kontrak backend.
+* Dilarang `any` tanpa alasan jelas. Sesuai `AGENTS.md`, `as any` dan `@ts-ignore` dilarang total.
+* Environment variable hanya dibaca lewat `shared/config/env.ts`.
+
+```ts
+export const env = {
+  apiBaseUrl: import.meta.env.VITE_API_BASE_URL,
+};
+```
+
+### 7.8 Error Handling
+
+Gunakan satu helper global `shared/utils/error-handler.ts`, jangan beda-beda per halaman.
+
+| Status | Penanganan Frontend |
+|---|---|
+| 400 | Toast error |
+| 401 | Logout / redirect ke login |
+| 403 | Halaman Forbidden |
+| 404 | Toast atau halaman Not Found |
+| 409 | Toast pesan konflik |
+| 422 | Tampilkan error di field form |
+| 500 | Toast error umum |
+
+### 7.9 UI State, Asset & Metadata
+
+* Setiap halaman wajib punya **Loading, Empty, Error, dan Success state**. Tabel memakai spinner; selain tabel boleh skeleton.
+* Asset statis di `public/images`. Setiap `<img>` wajib punya `alt`, `width`, dan `height`.
+* Halaman publik wajib punya `title`, `description`, dan Open Graph (canonical opsional).
+
+## Backend
+
+### 7.10 Struktur & Alur
+
+```text
+backend/app/
+├── Http/
+│   ├── Controllers/API/TaskController.php
+│   ├── Requests/Task/StoreTaskRequest.php
+│   └── Resources/TaskResource.php
+├── Services/TaskService.php
+├── Repositories/
+│   ├── Interfaces/TaskRepositoryInterface.php
+│   └── TaskRepository.php
+└── Helpers/ResponseHelper.php
+```
+
+`Route → FormRequest → Controller → Service → Repository → Database → API Resource → ResponseHelper`
+
+| Layer | Tugas | Dilarang |
+|---|---|---|
+| Controller | Terima request, panggil Service, return response | Business logic, query DB |
+| Service | Business logic, orkestrasi, `DB::transaction()` | Query DB langsung |
+| Repository | Query Eloquent | Business logic, logic HTTP |
+
+**7 Aturan Wajib**
+
+1. **Form Request** untuk setiap input, lengkap dengan `messages()`. Dilarang `$request->validate()` di Controller.
+2. **PHPDoc** di setiap function baru: deskripsi, `@param`, `@return`, `@throws`.
+3. **Try-catch** di setiap method Controller: tangkap exception spesifik dulu, lalu `\Throwable` sebagai fallback, dan `Log::error()`.
+4. **Helper** untuk logic yang dipakai berulang, terutama `ResponseHelper`.
+5. **API Resource** untuk semua output. Dilarang return model atau array mentah.
+6. **Business logic di Service.**
+7. **Query di Repository**, di-inject lewat interface dan di-bind di `AppServiceProvider`.
+
+```php
+/**
+ * Menampilkan detail satu tugas.
+ *
+ * @param  int  $taskId
+ * @return JsonResponse
+ */
+public function show(int $taskId): JsonResponse
+{
+    try {
+        $task = $this->taskService->findTask($taskId);
+
+        return ResponseHelper::success(data: new TaskResource($task));
+    } catch (ModelNotFoundException) {
+        return ResponseHelper::error(message: 'Tugas tidak ditemukan.', statusCode: 404);
+    } catch (\Throwable $exception) {
+        Log::error('TaskController@show', ['exception' => $exception]);
+
+        return ResponseHelper::error(message: 'Gagal mengambil tugas.', statusCode: 500);
+    }
+}
+```
+
+**Format response**
+
+```json
+{ "status": true, "message": "Berhasil.", "data": {} }
+{ "status": false, "message": "Validasi gagal.", "errors": { "title": ["Judul wajib diisi."] } }
+```
+
+Response berhalaman menambahkan `pagination`: `current_page`, `per_page`, `total`, `last_page`.
+
+Error validasi dari Form Request terjadi sebelum masuk Controller, jadi format `422` di atas harus diatur di `bootstrap/app.php` (`withExceptions`).
+
+## Tim
+
+### 7.11 Adaptasi dari SOP Asli
+
+| SOP Asli | Di Proyek Ini |
+|---|---|
+| Next.js App Router, `page.tsx` | React Router, `app/pages` |
+| `generateMetadata()` | `<title>` / `<meta>` React 19 |
+| `next/image` | `<img>` dengan `alt` dan ukuran |
+| SSR Ready | Tidak berlaku (SPA) |
+| ESLint | Oxlint (`npm run lint`) |
+| Merge Request GitLab | Pull Request GitHub |
+| Laravel 10/11, PHP 8.1+ | Laravel 13, PHP 8.4 |
+
+### 7.12 Commit & Pull Request
+
+* Conventional commit: `feat:`, `fix:`, `refactor:`, `style:`, `docs:`, `chore:`.
+* 1 PR per fitur selesai, **maksimal 50 file**.
+* Sebelum merge: build berhasil, tanpa error TypeScript/lint, tanpa `console.log`, tanpa `any` tanpa alasan, sudah dites lokal, query key konsisten, form memakai React Hook Form + zod.
+
+### 7.13 Dokumentasi
+
+Wajib diperbarui jika menambah halaman/fitur/komponen reusable, atau mengubah alur, API, state management, atau permission. Isi minimal per halaman:
+
+1. Informasi (role, menu, halaman, route)
+2. Tujuan halaman
+3. Components
+4. API
+5. Technical flow
+6. State management
+7. Metadata
+8. Permission
+9. Loading strategy
+10. Error strategy
+11. Catatan implementasi
+12. Changelog
+
+### 7.14 Definition of Done
+
+- [ ] Requirement selesai dan UI sesuai Figma (kecuali perubahan yang disepakati)
+- [ ] API terintegrasi
+- [ ] Loading, Error, dan Empty state (jika perlu) tersedia
+- [ ] Metadata untuk halaman publik
+- [ ] `npm run build` dan `npm run lint` tanpa error
+- [ ] `php artisan test` lulus (untuk perubahan backend)
+- [ ] Responsive dan sudah dites
+- [ ] Dokumentasi diperbarui
+- [ ] Screenshot hasil build dikomentari di PR, lalu beri label `ready to check`
