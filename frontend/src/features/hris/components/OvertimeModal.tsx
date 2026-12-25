@@ -4,6 +4,10 @@ import { useForm, useWatch } from 'react-hook-form';
 import { SUBMIT_FAILED_MESSAGE } from '@/features/hris/constants/hris-messages';
 import { useSubmitOvertimeRequest } from '@/features/hris/hooks/useOvertime';
 import { formatDuration, toMinutes } from '@/features/hris/services/hris-time.service';
+import type {
+  OvertimeFormProps,
+  OvertimeModalProps,
+} from '@/features/hris/types/hris-components.type';
 import { overtimeSchema, type OvertimeFormValues } from '@/features/hris/validation/overtime.schema';
 import { ComputedField } from '@/shared/components/form/ComputedField';
 import { FormField } from '@/shared/components/form/FormField';
@@ -11,10 +15,6 @@ import { TextArea } from '@/shared/components/form/TextArea';
 import { FormActions } from '@/shared/components/ui/FormActions';
 import { Modal } from '@/shared/components/ui/Modal';
 import { handleApiError } from '@/shared/utils/error-handler';
-
-interface OvertimeFormProps {
-  onClose: () => void;
-}
 
 function OvertimeForm({ onClose }: OvertimeFormProps) {
   const submitMutation = useSubmitOvertimeRequest();
@@ -100,11 +100,6 @@ function OvertimeForm({ onClose }: OvertimeFormProps) {
       />
     </form>
   );
-}
-
-interface OvertimeModalProps {
-  open: boolean;
-  onClose: () => void;
 }
 
 export function OvertimeModal({ open, onClose }: OvertimeModalProps) {

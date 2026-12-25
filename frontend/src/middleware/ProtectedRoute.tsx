@@ -1,12 +1,7 @@
-import type { ReactNode } from 'react';
 import { Navigate } from 'react-router-dom';
 import { ROUTES } from '@/shared/constants/routes';
 import { useAuthStore } from '@/shared/stores/useAuthStore';
-
-interface ProtectedRouteProps {
-  allowedRoles?: readonly string[];
-  children: ReactNode;
-}
+import type { ProtectedRouteProps } from '@/shared/types/app.type';
 
 export function ProtectedRoute({ allowedRoles, children }: ProtectedRouteProps) {
   const token = useAuthStore((state) => state.token);

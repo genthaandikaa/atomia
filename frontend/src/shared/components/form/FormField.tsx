@@ -1,14 +1,7 @@
-import type { InputHTMLAttributes, Ref } from 'react';
 import { FieldFrame } from '@/shared/components/form/FieldFrame';
 import { controlClass } from '@/shared/components/form/field-styles';
 import { useFieldA11y } from '@/shared/components/form/useFieldA11y';
-
-interface FormFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'id' | 'className'> {
-  label: string;
-  hint?: string;
-  error?: string;
-  ref?: Ref<HTMLInputElement>;
-}
+import type { FormFieldProps } from '@/shared/types/form.type';
 
 export function FormField({ label, hint, error, required, ref, ...inputProps }: FormFieldProps) {
   const { controlId, hintId, errorId, describedBy } = useFieldA11y(Boolean(hint), Boolean(error));

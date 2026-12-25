@@ -1,25 +1,7 @@
 import { create } from 'zustand';
+import { ToastVariant, type ToastStoreState } from '@/shared/types/store.type';
 
-export const ToastVariant = {
-  Success: 'success',
-  Error: 'error',
-  Warning: 'warning',
-  Info: 'info',
-} as const;
-
-export type ToastVariantType = (typeof ToastVariant)[keyof typeof ToastVariant];
-
-export interface ToastItem {
-  id: string;
-  message: string;
-  variant: ToastVariantType;
-}
-
-interface ToastStoreState {
-  toasts: ToastItem[];
-  pushToast: (message: string, variant?: ToastVariantType) => void;
-  dismissToast: (id: string) => void;
-}
+export { ToastVariant };
 
 const TOAST_TTL_MS = 4500;
 

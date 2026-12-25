@@ -3,12 +3,7 @@ import { ROUTES } from '@/shared/constants/routes';
 import { useAuthStore } from '@/shared/stores/useAuthStore';
 import { ToastVariant, useToastStore } from '@/shared/stores/useToastStore';
 import type { ApiErrorResponse } from '@/shared/types/api-response.type';
-
-export interface HandledApiError {
-  statusCode: number | null;
-  message: string;
-  fieldErrors: Record<string, string>;
-}
+import type { HandledApiError } from '@/shared/types/app.type';
 
 const DEFAULT_ERROR_MESSAGE = 'Terjadi gangguan di sistem. Coba lagi beberapa saat lagi.';
 const NETWORK_ERROR_MESSAGE = 'Permintaan belum terkirim. Periksa koneksi internetmu, lalu coba lagi.';

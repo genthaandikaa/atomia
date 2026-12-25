@@ -1,12 +1,6 @@
 import { Button } from '@/shared/components/ui/Button';
 import { ButtonVariant } from '@/shared/components/ui/button-variants';
-
-interface FormActionsProps {
-  submitLabel: string;
-  submitting: boolean;
-  submitError?: string;
-  onCancel: () => void;
-}
+import type { FormActionsProps } from '@/shared/types/ui.type';
 
 export function FormActions({ submitLabel, submitting, submitError, onCancel }: FormActionsProps) {
   return (

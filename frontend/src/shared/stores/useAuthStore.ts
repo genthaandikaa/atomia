@@ -1,20 +1,7 @@
 import { create } from 'zustand';
+import type { AuthStoreState } from '@/shared/types/store.type';
 
 const TOKEN_STORAGE_KEY = 'chronodesk_token';
-
-export interface AuthUser {
-  id: number;
-  name: string;
-  email: string;
-  role?: string;
-}
-
-interface AuthStoreState {
-  token: string | null;
-  user: AuthUser | null;
-  setSession: (token: string, user: AuthUser) => void;
-  clearSession: () => void;
-}
 
 function readStoredToken(): string | null {
   try {

@@ -1,21 +1,7 @@
-import type { Ref, SelectHTMLAttributes } from 'react';
 import { FieldFrame } from '@/shared/components/form/FieldFrame';
 import { controlClass } from '@/shared/components/form/field-styles';
 import { useFieldA11y } from '@/shared/components/form/useFieldA11y';
-
-export interface SelectOption {
-  value: string;
-  label: string;
-}
-
-interface SelectFieldProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'id' | 'className' | 'children'> {
-  label: string;
-  options: readonly SelectOption[];
-  placeholder?: string;
-  hint?: string;
-  error?: string;
-  ref?: Ref<HTMLSelectElement>;
-}
+import type { SelectFieldProps } from '@/shared/types/form.type';
 
 export function SelectField({
   label,

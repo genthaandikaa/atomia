@@ -2,29 +2,29 @@ import { Bot, CheckCircle2, Clock, ShieldCheck } from 'lucide-react';
 import { HrisSection } from '@/features/hris';
 import { BRAND } from '@/shared/config/brand.config';
 
-const CORE_PILLARS = [
+const WORKFLOW_ITEMS = [
   {
     code: BRAND.dispatchTime,
-    title: 'Auto-Dispatch & Briefing',
-    detail: 'Task harian dikirim otomatis ke Web, Telegram Bot, dan WhatsApp Bot dengan proteksi cuti/libur.',
+    title: 'Pembagian Tugas dan Briefing',
+    detail: 'Task harian dikirim otomatis ke Web, Bot Telegram, dan Bot WhatsApp dengan proteksi cuti dan hari libur.',
     icon: Clock,
   },
   {
     code: '12:00 WIB',
-    title: 'Zero-Penalty Pull-Ahead',
-    detail: 'Selesai lebih awal membuka task hari besok tanpa risiko poin pelanggaran jika belum tuntas hari ini.',
+    title: 'Ambil Tugas Lebih Awal',
+    detail: 'Tugas hari berikutnya terbuka jika pekerjaan hari ini selesai lebih cepat tanpa risiko poin pelanggaran.',
     icon: CheckCircle2,
   },
   {
     code: BRAND.reportDeadline,
-    title: 'Human-in-the-Loop Audit',
-    detail: 'Auditor Agent memeriksa bukti & diff GitHub/GitLab, lalu HRD memegang keputusan akhir approval dan poin.',
+    title: 'Pemeriksaan oleh Reviewer',
+    detail: 'Bukti laporan dan diff GitHub/GitLab diperiksa terhadap kriteria tugas, lalu HRD menentukan persetujuan akhir.',
     icon: ShieldCheck,
   },
   {
-    code: '6 Agents',
-    title: '9Router Multi-LLM & Git Sync',
-    detail: 'Routing model per spesialis agen dengan fallback otomatis, Issue sync, dan webhook PR terverifikasi.',
+    code: '6 Agen',
+    title: 'Pilihan Model dan Sinkron Git',
+    detail: 'Pengaturan model per agen dengan fallback otomatis, sinkronisasi issue, dan webhook pull request terverifikasi.',
     icon: Bot,
   },
 ] as const;
@@ -44,24 +44,20 @@ export function HomePage() {
       />
 
       <section className="mb-10 border-b border-border pb-10">
-        <p className="mb-3 font-mono text-xs font-medium uppercase tracking-wider text-brand">
-          SOP Architecture Ready • React 19 TSX + TanStack Query + RHF/Zod + Laravel 13 API
-        </p>
         <h1 className="max-w-3xl text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-          Workspace Operasional Perusahaan Berbasis Multi-Agent AI
+          Ruang Kerja Operasional Tim
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary">
-          Struktur frontend dan backend {BRAND.name} sudah terstandarisasi penuh sesuai SOP tim:
-          Feature-Based React, Service-Repository Laravel, strict TypeScript, dan sistem desain anti-slop.
+          Lihat ringkasan tugas harian, absensi, dan pengajuan tim {BRAND.name} dalam satu tempat.
         </p>
       </section>
 
       <section aria-labelledby="pillars-heading">
         <h2 id="pillars-heading" className="mb-5 text-sm font-semibold uppercase tracking-wider text-ink-secondary">
-          Siklus Kerja Inti Sistem
+          Alur Kerja Harian
         </h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          {CORE_PILLARS.map((pillar) => {
+          {WORKFLOW_ITEMS.map((pillar) => {
             const Icon = pillar.icon;
             return (
               <article

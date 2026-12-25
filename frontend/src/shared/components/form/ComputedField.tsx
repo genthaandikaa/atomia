@@ -1,11 +1,6 @@
 import { FieldFrame } from '@/shared/components/form/FieldFrame';
 import { useFieldA11y } from '@/shared/components/form/useFieldA11y';
-
-interface ComputedFieldProps {
-  label: string;
-  value: string;
-  hint?: string;
-}
+import type { ComputedFieldProps } from '@/shared/types/form.type';
 
 export function ComputedField({ label, value, hint }: ComputedFieldProps) {
   const { controlId, hintId, errorId, describedBy } = useFieldA11y(Boolean(hint), false);

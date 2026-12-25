@@ -1,5 +1,6 @@
 import { X } from 'lucide-react';
-import { ToastVariant, useToastStore, type ToastVariantType } from '@/shared/stores/useToastStore';
+import { useToastStore } from '@/shared/stores/useToastStore';
+import { ToastVariant, type ToastVariantType } from '@/shared/types/store.type';
 
 const TOAST_STYLE: Record<ToastVariantType, string> = {
   [ToastVariant.Success]: 'border-ok/30 bg-ok-soft text-ok',
