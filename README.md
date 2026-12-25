@@ -329,8 +329,8 @@ Error validasi dari Form Request terjadi sebelum masuk Controller, jadi format `
 
 ### 7.12 Commit & Pull Request
 
-* Prefix commit wajib: `feat:`, `update:`, `fix:`, `refactor:`, `style:`, `docs:`, `test:`, `chore:` (detail & contoh di [CONTRIBUTING.md](./CONTRIBUTING.md)).
-* Format contoh: `feat(auth): tambah login page`, `update(auth): dukung username dan email`, `refactor(hris): pisahkan interface ke file type`.
+* Prefix commit wajib berbahasa Inggris (hanya menjelaskan apa yang dikerjakan, **tanpa ID task**): `feat:`, `update:`, `fix:`, `refactor:`, `style:`, `docs:`, `test:`, `chore:` (detail & contoh di [CONTRIBUTING.md](./CONTRIBUTING.md)).
+* Format contoh: `feat(auth): add login page`, `update(auth): support username or email login`, `refactor(hris): extract interfaces to type files`.
 * 1 PR per fitur selesai ke `develop`, **maksimal 50 file** (dicek otomatis via GitHub Actions).
 * Sebelum merge: `npm run build`, `npm run lint`, dan `php artisan test` lulus, tanpa `console.log`, tanpa `any`, query key konsisten, form memakai React Hook Form + zod.
 

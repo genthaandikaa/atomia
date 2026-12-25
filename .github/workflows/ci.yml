@@ -26,7 +26,7 @@ jobs:
           PATTERN='^(feat|update|fix|refactor|style|docs|test|chore)(\([a-z0-9._-]+\))?:\s.+'
 
           if [[ ! "$PR_TITLE" =~ $PATTERN ]]; then
-            echo "ERROR: Judul PR '$PR_TITLE' harus mengikuti format prefix: feat|update|fix|refactor|style|docs|test|chore (contoh: 'feat(auth): tambah login page')"
+            echo "ERROR: PR title '$PR_TITLE' must use an English conventional prefix: feat|update|fix|refactor|style|docs|test|chore (example: 'feat(auth): add login page')"
             exit 1
           fi
 
@@ -36,7 +36,7 @@ jobs:
               continue
             fi
             if [[ ! "$subject" =~ $PATTERN ]]; then
-              echo "ERROR: Commit '$subject' tidak mengikuti format prefix wajib (feat|update|fix|refactor|style|docs|test|chore)."
+              echo "ERROR: Commit '$subject' must follow prefix format without task IDs (feat|update|fix|refactor|style|docs|test|chore, example: 'feat(auth): add login page')."
               INVALID=1
             fi
           done < <(git log --format=%s "${BASE_SHA}..${HEAD_SHA}")

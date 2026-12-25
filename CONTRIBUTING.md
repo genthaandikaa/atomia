@@ -46,24 +46,24 @@ git checkout -b feat/backend/RZ-08-attendance-api
 git checkout -b feat/ai/G-21-planner-agent
 ```
 
-### Langkah 3 — Kerjakan Task, Tes Lokal & Commit (Aturan Commit Resmi)
-Format wajib: `<prefix>(<scope-opsional>): <ringkasan singkat>` (atau `<prefix>: <ringkasan singkat>`).
+### Langkah 3 — Kerjakan Task, Tes Lokal & Commit (Aturan Commit Resmi — Bahasa Inggris)
+Format wajib berbahasa Inggris (*imperative lowercase*, hanya menjelaskan apa yang dikerjakan **tanpa ID task** seperti `(JN-06)`): `<prefix>(<scope-opsional>): <what changed in english>` (atau `<prefix>: <what changed in english>`).
 
 | Prefix | Dipakai Saat | Contoh |
 |---|---|---|
-| `feat` | Menambah fitur, halaman, modal, atau API baru | `feat(frontend): tambah login page (JN-06)` |
-| `update` | Memperbarui/menyesuaikan fitur yang sudah ada | `update(auth): tambah opsi login username atau email` |
-| `fix` | Memperbaiki bug atau error | `fix(backend): perbaiki validasi upload surat dokter` |
-| `refactor` | Merapikan struktur kode tanpa mengubah perilaku | `refactor(hris): pisahkan interface ke file type` |
-| `style` | Mengubah tampilan CSS/Tailwind, spacing, atau formatting | `style(layout): hapus banner header pada AppLayout` |
-| `docs` | Menambah/mengubah dokumentasi (`README`, `CONTRIBUTING`, `docs/`) | `docs(copywriting): tambah label menu baru` |
-| `test` | Menambah atau memperbaiki automated test (PHPUnit / Vitest) | `test(auth): tambah feature test login username dan email` |
-| `chore` | Setup project, install package, config `.gitignore`, sync branch | `chore(frontend): install react-hook-form dan zod` |
+| `feat` | Menambah fitur, halaman, modal, atau API baru | `feat(auth): add login page` |
+| `update` | Memperbarui/menyesuaikan fitur yang sudah ada | `update(auth): support username or email login` |
+| `fix` | Memperbaiki bug atau error | `fix(leaves): validate medical certificate upload` |
+| `refactor` | Merapikan struktur kode tanpa mengubah perilaku | `refactor(hris): extract component interfaces to type files` |
+| `style` | Mengubah tampilan CSS/Tailwind, spacing, warna, atau formatting | `style(layout): remove top brand banner from AppLayout` |
+| `docs` | Menambah/mengubah dokumentasi (`README`, `CONTRIBUTING`, `docs/`) | `docs(copywriting): add sidebar menu labels` |
+| `test` | Menambah atau memperbaiki automated test (PHPUnit / Vitest) | `test(auth): add login feature tests` |
+| `chore` | Setup project, install package, config `.gitignore`, sync branch | `chore(frontend): install react-hook-form and zod` |
 
 ```bash
 git status
 git add .
-git commit -m "feat(frontend): tambah modal lapor blocker (JN-10)"
+git commit -m "feat(hris): add blocker report modal"
 ```
 *(Seluruh Pull Request akan dicek otomatis oleh GitHub Actions di `.github/workflows/ci.yml`.)*
 
