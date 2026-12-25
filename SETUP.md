@@ -147,4 +147,5 @@ Aturan coding & desain di [AGENTS.md](./AGENTS.md) juga akan dibaca otomatis ole
 | `php` atau `composer` tidak dikenali di terminal | Buka terminal bawaan **Laragon (Menu → Terminal)**, atau tambahkan folder PHP Laragon (`C:\laragon\bin\php\php-8.x\`) ke Windows System `PATH`. |
 | `SQLSTATE[HY000] [1049] Unknown database 'chronodesk_db'` | Pastikan MySQL di Laragon sudah *Running* dan database `chronodesk_db` sudah dibuat di phpMyAdmin. |
 | `CORS error` di browser saat Frontend memanggil Backend | Pastikan `FRONTEND_URL=http://localhost:5173` sudah benar di `backend/.env` dan jalankan `php artisan config:clear`. |
+| `cURL error 77: error setting certificate file ... cacert.pem` di Laragon | Buka `php.ini` Laragon (`D:\laragon\bin\php\php-8.x\php.ini`), arahkan `curl.cainfo` dan `openssl.cafile` ke path asli `cacert.pem` milikmu (misal `"D:\laragon\etc\ssl\cacert.pem"`). |
 | `npm run build` gagal karena TypeScript error | Cek error di terminal — jangan pakai `as any`; perbaiki tipe datanya sesuai interface di `frontend/src/shared/types/` atau `frontend/src/features/<nama>/types/`. |
