@@ -1,5 +1,7 @@
+import { env } from '@/shared/config/env';
+
 export const BRAND = {
-  name: import.meta.env.VITE_APP_NAME || 'ChronoDesk',
+  name: env.appName,
   tagline: 'Enterprise Autonomous Workforce OS',
   dispatchTime: '04:00 WIB',
   pullAheadCutoff: '15:00 WIB',
