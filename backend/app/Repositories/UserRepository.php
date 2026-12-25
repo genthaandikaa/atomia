@@ -26,4 +26,25 @@ class UserRepository implements UserRepositoryInterface
             ->orWhere('email', $identifier)
             ->first();
     }
+
+    /**
+     * Membuat atau memperbarui data pengguna berdasarkan alamat email.
+     *
+     * @param  array{name: string, username: string|null, email: string, password: string, role: string}  $attributes
+     * @return User
+     */
+    public function upsertByEmail(array $attributes): User
+    {
+        return User::query()->updateOrCreate(
+            ['email' => mb_strtolower(trim($attributes['email']))],
+            [
+                'name' => trim($attributes['name']),
+                'username' => $attributes['username'] !== null
+                    ? mb_strtolower(trim($attributes['username']))
+                    : null,
+                'password' => $attributes['password'],
+                'role' => $attributes['role'],
+            ],
+        );
+    }
 }

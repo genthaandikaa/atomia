@@ -15,4 +15,12 @@ interface UserRepositoryInterface
      * @return User|null
      */
     public function findByIdentifier(string $identifier): ?User;
+
+    /**
+     * Membuat atau memperbarui akun pengguna lokal berdasarkan email.
+     *
+     * @param  array{name: string, username: string|null, email: string, password: string, role: string}  $attributes
+     * @return User
+     */
+    public function upsertByEmail(array $attributes): User;
 }

@@ -79,10 +79,13 @@ DB_PASSWORD=
 ```
 *(Untuk kredensial **9Router**, **Telegram Bot**, **WhatsApp Bot**, dan **GitHub/GitLab Token**, biarkan nilai placeholder saat dev UI dasar — atau minta nilai staging ke Gentha lewat jalur privat, **JANGAN PERNAH** di-commit ke GitHub!)*
 
-### Jalankan Migrasi & Server Backend
+### Jalankan Migrasi, Buat Akun Uji & Server Backend
 ```powershell
-# Jalankan migrasi tabel MySQL + data dummy realistis
-php artisan migrate --seed
+# Jalankan migrasi tabel MySQL (DatabaseSeeder bebas data dummy)
+php artisan migrate
+
+# Buat akun uji lokal di DB sendiri (pilih role: employee | pm | hrd | dept_head | super_admin)
+php artisan chronodesk:create-user --name="Nama Kamu" --username="usernameku" --email="kamu@chronodesk.local" --password="password123" --role="employee"
 
 # Jalankan server API Laravel (http://127.0.0.1:8000)
 php artisan serve
@@ -90,6 +93,8 @@ php artisan serve
 
 Uji apakah backend hidup dengan membuka di browser:
 👉 `http://127.0.0.1:8000/api/v1/health` (harus muncul JSON standar SOP `{"status":true,"message":"Layanan berjalan normal.","data":{"status":"ok",...}}`).
+
+*(Saat membuka `http://localhost:5173`, kamu akan langsung diarahkan ke `/login`. Masuk memakai `username` atau `email` yang barusan kamu buat di atas untuk langsung masuk ke panel sesuai role-mu.)*
 
 *(Opsional saat mengerjakan/menguji AI Queue & Scheduler 04:00/17:00, buka terminal terpisah di `backend/` dan jalankan `php artisan queue:work`.)*
 
