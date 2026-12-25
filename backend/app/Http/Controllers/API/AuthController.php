@@ -27,7 +27,7 @@ class AuthController extends Controller
     ) {}
 
     /**
-     * Memproses login pengguna dan mengembalikan token Sanctum beserta role.
+     * Memproses login pengguna dengan username atau email dan mengembalikan token Sanctum.
      *
      * @param  LoginRequest  $request
      * @return JsonResponse
@@ -37,7 +37,7 @@ class AuthController extends Controller
         try {
             $validated = $request->validated();
             $session = $this->authService->attemptLogin(
-                email: (string) $validated['email'],
+                identifier: (string) $validated['identifier'],
                 password: (string) $validated['password'],
             );
 

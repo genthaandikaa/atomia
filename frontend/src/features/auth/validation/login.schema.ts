@@ -1,11 +1,17 @@
 import { z } from 'zod';
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export const loginSchema = z.object({
-  email: z
+  identifier: z
     .string()
     .trim()
-    .min(1, 'Masukkan alamat email akunmu.')
-    .email('Format email tidak valid. Periksa kembali penulisannya.'),
+    .min(1, 'Masukkan username atau email akunmu.')
+    .min(3, 'Username atau email minimal 3 karakter.')
+    .refine(
+      (value) => !value.includes('@') || EMAIL_PATTERN.test(value),
+      'Format email tidak valid. Periksa kembali penulisannya.',
+    ),
   password: z
     .string()
     .min(1, 'Masukkan kata sandi.')

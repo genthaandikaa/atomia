@@ -19,14 +19,14 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * Aturan validasi input login pengguna.
+     * Aturan validasi input login menggunakan username atau email.
      *
      * @return array<string, array<int, string>>
      */
     public function rules(): array
     {
         return [
-            'email' => ['required', 'string', 'email'],
+            'identifier' => ['required', 'string', 'min:3', 'max:255'],
             'password' => ['required', 'string', 'min:6'],
         ];
     }
@@ -39,8 +39,8 @@ class LoginRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'email.required' => 'Masukkan alamat email akunmu.',
-            'email.email' => 'Format email tidak valid. Periksa kembali penulisannya.',
+            'identifier.required' => 'Masukkan username atau email akunmu.',
+            'identifier.min' => 'Username atau email minimal 3 karakter.',
             'password.required' => 'Masukkan kata sandi.',
             'password.min' => 'Kata sandi minimal 6 karakter.',
         ];

@@ -21,21 +21,25 @@ export function LoginForm() {
     formState: { errors },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
-    defaultValues: { email: '', password: '' },
+    defaultValues: { identifier: '', password: '' },
   });
 
   async function onSubmit(values: LoginFormValues) {
     setSubmitError(undefined);
     try {
       const session = await loginMutation.mutateAsync({
-        email: values.email.trim(),
+        identifier: values.identifier.trim(),
         password: values.password,
       });
       navigate(resolveRoleHomeRoute(session.user.role), { replace: true });
     } catch (error) {
       const handled = handleApiError(error, 'Gagal masuk ke akun. Coba lagi beberapa saat lagi.');
-      if (handled.fieldErrors.email) setError('email', { message: handled.fieldErrors.email });
-      if (handled.fieldErrors.password) setError('password', { message: handled.fieldErrors.password });
+      if (handled.fieldErrors.identifier) {
+        setError('identifier', { message: handled.fieldErrors.identifier });
+      }
+      if (handled.fieldErrors.password) {
+        setError('password', { message: handled.fieldErrors.password });
+      }
       setSubmitError(handled.message);
     }
   }
@@ -45,18 +49,19 @@ export function LoginForm() {
       <div className="mb-6 border-b border-border pb-4">
         <h1 className="text-2xl font-bold tracking-tight text-ink">Masuk ke Akun</h1>
         <p className="mt-1.5 text-sm text-ink-secondary">
-          Masuk dengan email dan kata sandi untuk membuka panel sesuai peranmu.
+          Masuk dengan username atau email untuk membuka panel sesuai peranmu.
         </p>
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
         <FormField
-          label="Email"
-          type="email"
-          autoComplete="email"
+          label="Username atau email"
+          type="text"
+          autoComplete="username"
+          hint="Bisa menggunakan username atau alamat email perusahaan."
           required
-          error={errors.email?.message}
-          {...register('email')}
+          error={errors.identifier?.message}
+          {...register('identifier')}
         />
         <FormField
           label="Kata sandi"

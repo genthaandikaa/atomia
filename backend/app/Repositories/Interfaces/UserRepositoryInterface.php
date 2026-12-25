@@ -9,10 +9,10 @@ use App\Models\User;
 interface UserRepositoryInterface
 {
     /**
-     * Mencari pengguna berdasarkan alamat email.
+     * Mencari pengguna berdasarkan username atau alamat email.
      *
-     * @param  string  $email
+     * @param  string  $identifier
      * @return User|null
      */
-    public function findByEmail(string $email): ?User;
+    public function findByIdentifier(string $identifier): ?User;
 }

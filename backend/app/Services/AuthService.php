@@ -21,20 +21,21 @@ class AuthService
     ) {}
 
     /**
-     * Memverifikasi kredensial dan membuat token akses Sanctum.
+     * Memverifikasi kredensial (username atau email) dan membuat token Sanctum.
      *
-     * @param  string  $email
+     * @param  string  $identifier
      * @param  string  $password
      * @return array{token: string, user: User}
      *
      * @throws AuthenticationException Jika pengguna tidak ditemukan atau kata sandi salah.
      */
-    public function attemptLogin(string $email, string $password): array
+    public function attemptLogin(string $identifier, string $password): array
     {
-        $user = $this->userRepository->findByEmail(mb_strtolower(trim($email)));
+        $normalized = mb_strtolower(trim($identifier));
+        $user = $this->userRepository->findByIdentifier($normalized);
 
         if ($user === null || ! Hash::check($password, $user->password)) {
-            throw new AuthenticationException('Email atau kata sandi salah.');
+            throw new AuthenticationException('Username, email, atau kata sandi salah.');
         }
 
         $token = $user->createToken('chronodesk-web')->plainTextToken;

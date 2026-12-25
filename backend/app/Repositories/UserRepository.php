@@ -10,13 +10,20 @@ use App\Repositories\Interfaces\UserRepositoryInterface;
 class UserRepository implements UserRepositoryInterface
 {
     /**
-     * Mengambil data pengguna berdasarkan email dari database.
+     * Mengambil data pengguna berdasarkan username atau email dari database.
      *
-     * @param  string  $email
+     * @param  string  $identifier
      * @return User|null
      */
-    public function findByEmail(string $email): ?User
+    public function findByIdentifier(string $identifier): ?User
     {
-        return User::query()->where('email', $email)->first();
+        if (filter_var($identifier, FILTER_VALIDATE_EMAIL) !== false) {
+            return User::query()->where('email', $identifier)->first();
+        }
+
+        return User::query()
+            ->where('username', $identifier)
+            ->orWhere('email', $identifier)
+            ->first();
     }
 }
