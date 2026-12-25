@@ -11,7 +11,7 @@ export const UserRole = {
 export type UserRoleType = (typeof UserRole)[keyof typeof UserRole];
 
 export interface LoginPayload {
-  email: string;
+  identifier: string;
   password: string;
 }
 

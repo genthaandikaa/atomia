@@ -10,6 +10,7 @@ export type ToastVariantType = (typeof ToastVariant)[keyof typeof ToastVariant];
 export interface AuthUser {
   id: number;
   name: string;
+  username?: string | null;
   email: string;
   role?: string;
 }

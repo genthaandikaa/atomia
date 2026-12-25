@@ -13,7 +13,7 @@ class AuthApiTest extends TestCase
     use RefreshDatabase;
 
     /**
-     * Memastikan login tanpa email/password mengembalikan 422 standar SOP.
+     * Memastikan login tanpa identifier/password mengembalikan 422 standar SOP.
      *
      * @return void
      */
@@ -27,7 +27,7 @@ class AuthApiTest extends TestCase
                 'status' => false,
                 'message' => 'Validasi gagal.',
             ])
-            ->assertJsonStructure(['errors' => ['email', 'password']]);
+            ->assertJsonStructure(['errors' => ['identifier', 'password']]);
     }
 
     /**
@@ -38,7 +38,7 @@ class AuthApiTest extends TestCase
     public function test_login_with_unknown_user_returns_401_sop_error(): void
     {
         $response = $this->postJson('/api/v1/auth/login', [
-            'email' => 'tidakada@chronodesk.test',
+            'identifier' => 'tidakada',
             'password' => 'rahasia123',
         ]);
 
@@ -46,41 +46,54 @@ class AuthApiTest extends TestCase
             ->assertUnauthorized()
             ->assertJson([
                 'status' => false,
-                'message' => 'Email atau kata sandi salah.',
+                'message' => 'Username, email, atau kata sandi salah.',
             ]);
     }
 
     /**
-     * Memastikan login valid mengembalikan token dan role sesuai pengguna.
+     * Memastikan login valid dapat menggunakan email maupun username dan mengembalikan role.
      *
      * @return void
      */
-    public function test_login_with_valid_credentials_returns_token_and_role(): void
+    public function test_login_supports_both_email_and_username_and_returns_role(): void
     {
         $user = User::factory()->create([
+            'username' => 'hrd.rina',
             'email' => 'hrd@chronodesk.test',
             'password' => 'password123',
             'role' => 'hrd',
         ]);
 
-        $loginResponse = $this->postJson('/api/v1/auth/login', [
-            'email' => $user->email,
+        $emailLogin = $this->postJson('/api/v1/auth/login', [
+            'identifier' => $user->email,
             'password' => 'password123',
         ]);
 
-        $loginResponse
+        $emailLogin
             ->assertOk()
             ->assertJsonPath('status', true)
+            ->assertJsonPath('data.user.username', 'hrd.rina')
             ->assertJsonPath('data.user.email', 'hrd@chronodesk.test')
             ->assertJsonPath('data.user.role', 'hrd');
 
-        $token = (string) $loginResponse->json('data.token');
+        $usernameLogin = $this->postJson('/api/v1/auth/login', [
+            'identifier' => 'hrd.rina',
+            'password' => 'password123',
+        ]);
+
+        $usernameLogin
+            ->assertOk()
+            ->assertJsonPath('status', true)
+            ->assertJsonPath('data.user.role', 'hrd');
+
+        $token = (string) $usernameLogin->json('data.token');
         $this->assertNotEmpty($token);
 
         $meResponse = $this->withToken($token)->getJson('/api/v1/auth/me');
         $meResponse
             ->assertOk()
             ->assertJsonPath('status', true)
+            ->assertJsonPath('data.username', 'hrd.rina')
             ->assertJsonPath('data.role', 'hrd');
 
         $logoutResponse = $this->withToken($token)->postJson('/api/v1/auth/logout');
