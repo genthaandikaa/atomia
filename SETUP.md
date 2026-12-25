@@ -25,18 +25,16 @@ Panduan ini dirancang agar seluruh anggota tim (**Gentha, Rizam, Ridho, Juna**) 
 
 ---
 
-## 2. Clone Repositori & Pindah ke Branch Kerjamu
+## 2. Clone Repositori & Pindah ke Branch `develop`
 
 ```bash
 git clone https://github.com/genthaandikaa/atomia.git
 cd atomia
+git checkout develop
+git pull origin develop
 ```
 
-Pilih branch dasar sesuai area pekerjaanmu (detail lengkap ada di [CONTRIBUTING.md](./CONTRIBUTING.md)):
-* **Frontend (UI/Halaman/Form):** `git checkout dev/frontend`
-* **Backend (API/Database/HRIS):** `git checkout dev/backend`
-* **AI Agent & Integrasi (9Router/Bot/GitHub):** `git checkout dev/ai-agents`
-* **Integration / Staging:** `git checkout develop`
+Semua anggota tim (**Frontend, Backend, dan AI Agents**) memulai branch fitur dari **`develop`** dan mengarahkan Pull Request kembali ke **`develop`** (detail lengkap ada di [CONTRIBUTING.md](./CONTRIBUTING.md)).
 
 ---
 
