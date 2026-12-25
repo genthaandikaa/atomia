@@ -33,6 +33,8 @@ Sistem manajemen operasional perusahaan lengkap (**HRIS + Project Management + M
 | **Strategi 5 Branch Git & PR** | Aturan branch `main`, `develop`, `dev/frontend`, `dev/backend`, `dev/ai-agents` | [CONTRIBUTING.md](./CONTRIBUTING.md) |
 | **Standar Coding & Anti-Slop** | Aturan wajib kode bersih (React TSX, Laravel, MySQL, WCAG, zero slop) | [AGENTS.md](./AGENTS.md) |
 | **SOP Frontend & Backend** | Struktur folder, separation of concerns, state management, aturan API & PR | [Bagian 7](#7-standar-pengembangan-sop--wajib-diikuti) |
+| **Copywriting & Microcopy UI** | Panduan teks operasional anti-slop, label tombol, pesan error & empty state | [docs/copywriting.md](./docs/copywriting.md) · [docs/microcopy.md](./docs/microcopy.md) |
+| **Dokumentasi Halaman (12 Bagian SOP)** | Spesifikasi halaman aktif, komponen, endpoint, state & error strategy | [docs/pages/home-and-hris.md](./docs/pages/home-and-hris.md) |
 
 ---
 
@@ -52,9 +54,8 @@ Detail perintah Git lengkap ada di **[CONTRIBUTING.md](./CONTRIBUTING.md)**.
 
 ## 4. Tech Stack & Struktur Monorepo
 
-* **Frontend (`frontend/`):** React 19 + TypeScript (`.tsx`, strict) + Vite + React Router + Tailwind CSS v4 + Axios + Recharts + Lucide Icons + Oxlint
-* **Wajib per SOP (belum terpasang):** TanStack Query, React Hook Form + zod, Zustand, Shadcn UI
-* **Backend (`backend/`):** Laravel 13 API (PHP 8.4) + Laravel Sanctum + Granular RBAC + Scheduler (`04:00` & `17:00`) + Queue Worker
+* **Frontend (`frontend/`):** React 19 + TypeScript (`.tsx`, strict) + Vite + React Router + Tailwind CSS v4 + TanStack Query + React Hook Form + zod + Zustand + Axios + Recharts + Lucide Icons + Oxlint
+* **Backend (`backend/`):** Laravel 13 API (PHP 8.4) + Laravel Sanctum + Service/Repository Pattern + `ResponseHelper` + Granular RBAC + Scheduler (`04:00` & `17:00`) + Queue Worker
 * **Database:** MySQL InnoDB (`utf8mb4_unicode_ci`, **51 Tabel Domain**, dikelola via **phpMyAdmin** — `chronodesk_db`)
 * **AI Engine:** **9Router Multi-LLM Server** (6 Spesialis Agen + Primary/Fallback + Prompt Versioning + Long-Term Memory)
 * **Integrasi:** **Bot Telegram**, **Bot WhatsApp**, **GitHub & GitLab API/Webhooks**, SMTP Mail

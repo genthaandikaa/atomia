@@ -91,7 +91,7 @@ php artisan serve
 ```
 
 Uji apakah backend hidup dengan membuka di browser:
-👉 `http://127.0.0.1:8000/api/v1/health` (harus muncul JSON `{"status":"ok", ...}`).
+👉 `http://127.0.0.1:8000/api/v1/health` (harus muncul JSON standar SOP `{"status":true,"message":"Layanan berjalan normal.","data":{"status":"ok",...}}`).
 
 *(Opsional saat mengerjakan/menguji AI Queue & Scheduler 04:00/17:00, buka terminal terpisah di `backend/` dan jalankan `php artisan queue:work`.)*
 
@@ -144,4 +144,4 @@ Aturan coding & desain di [AGENTS.md](./AGENTS.md) juga akan dibaca otomatis ole
 | `php` atau `composer` tidak dikenali di terminal | Buka terminal bawaan **Laragon (Menu → Terminal)**, atau tambahkan folder PHP Laragon (`C:\laragon\bin\php\php-8.x\`) ke Windows System `PATH`. |
 | `SQLSTATE[HY000] [1049] Unknown database 'chronodesk_db'` | Pastikan MySQL di Laragon sudah *Running* dan database `chronodesk_db` sudah dibuat di phpMyAdmin. |
 | `CORS error` di browser saat Frontend memanggil Backend | Pastikan `FRONTEND_URL=http://localhost:5173` sudah benar di `backend/.env` dan jalankan `php artisan config:clear`. |
-| `npm run build` gagal karena TypeScript error | Cek error di terminal — jangan pakai `as any`; perbaiki tipe datanya sesuai interface di `frontend/src/types/`. |
+| `npm run build` gagal karena TypeScript error | Cek error di terminal — jangan pakai `as any`; perbaiki tipe datanya sesuai interface di `frontend/src/shared/types/` atau `frontend/src/features/<nama>/types/`. |
