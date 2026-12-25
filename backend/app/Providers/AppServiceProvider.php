@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Repositories\Interfaces\SystemHealthRepositoryInterface;
+use App\Repositories\Interfaces\UserRepositoryInterface;
 use App\Repositories\SystemHealthRepository;
+use App\Repositories\UserRepository;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\ServiceProvider;
 
@@ -22,18 +24,20 @@ class AppServiceProvider extends ServiceProvider
             SystemHealthRepositoryInterface::class,
             SystemHealthRepository::class,
         );
+
+        $this->app->bind(
+            UserRepositoryInterface::class,
+            UserRepository::class,
+        );
     }
 
     /**
-     * Mengaktifkan perlindungan Eloquent pada environment non-production.
+     * Konfigurasi proteksi model agar query tetap efisien sesuai SOP.
      *
      * @return void
      */
     public function boot(): void
     {
-        $isNonProd = ! $this->app->isProduction();
-
-        Model::preventLazyLoading($isNonProd);
-        Model::preventSilentlyDiscardingAttributes($isNonProd);
+        Model::preventLazyLoading(! $this->app->isProduction());
     }
 }

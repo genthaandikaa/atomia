@@ -1,22 +1,14 @@
-import { HrisSection } from '@/features/hris';
-import { HomeOverview } from '@/shared/components/ui/HomeOverview';
-import { BRAND } from '@/shared/config/brand.config';
+import { Navigate } from 'react-router-dom';
+import { resolveRoleHomeRoute } from '@/features/auth';
+import { ROUTES } from '@/shared/constants/routes';
+import { useAuthStore } from '@/shared/stores/useAuthStore';
 
 export function HomePage() {
-  return (
-    <>
-      <title>{`${BRAND.name} — ${BRAND.tagline}`}</title>
-      <meta
-        name="description"
-        content="Platform manajemen operasional perusahaan dengan pembagian tugas harian 04:00, pengambilan tugas lebih awal, dan peninjauan HRD."
-      />
-      <meta property="og:title" content={`${BRAND.name} — ${BRAND.tagline}`} />
-      <meta
-        property="og:description"
-        content="Pembagian tugas harian 04:00 WIB, pengambilan tugas lebih awal, dan persetujuan HRD."
-      />
-      <HomeOverview />
-      <HrisSection />
-    </>
-  );
+  const user = useAuthStore((state) => state.user);
+
+  if (!user) {
+    return <Navigate to={ROUTES.login} replace />;
+  }
+
+  return <Navigate to={resolveRoleHomeRoute(user.role)} replace />;
 }
