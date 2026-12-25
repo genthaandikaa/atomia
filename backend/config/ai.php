@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 return [
-    'base_url' => (string) env('NINEROUTER_BASE_URL', 'http://127.0.0.1:20128/v1'),
+    'base_url' => (string) env('NINEROUTER_BASE_URL', 'https://router.gentha.my.id/v1'),
     'api_key' => (string) env('NINEROUTER_API_KEY', ''),
     'timeout_seconds' => (int) env('NINEROUTER_TIMEOUT_SECONDS', 45),
 
