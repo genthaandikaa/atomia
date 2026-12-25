@@ -46,12 +46,26 @@ git checkout -b feat/backend/RZ-08-attendance-api
 git checkout -b feat/ai/G-21-planner-agent
 ```
 
-### Langkah 3 — Kerjakan Task, Tes Lokal & Commit (Conventional Commits)
+### Langkah 3 — Kerjakan Task, Tes Lokal & Commit (Aturan Commit Resmi)
+Format wajib: `<prefix>(<scope-opsional>): <ringkasan singkat>` (atau `<prefix>: <ringkasan singkat>`).
+
+| Prefix | Dipakai Saat | Contoh |
+|---|---|---|
+| `feat` | Menambah fitur, halaman, modal, atau API baru | `feat(frontend): tambah login page (JN-06)` |
+| `update` | Memperbarui/menyesuaikan fitur yang sudah ada | `update(auth): tambah opsi login username atau email` |
+| `fix` | Memperbaiki bug atau error | `fix(backend): perbaiki validasi upload surat dokter` |
+| `refactor` | Merapikan struktur kode tanpa mengubah perilaku | `refactor(hris): pisahkan interface ke file type` |
+| `style` | Mengubah tampilan CSS/Tailwind, spacing, atau formatting | `style(layout): hapus banner header pada AppLayout` |
+| `docs` | Menambah/mengubah dokumentasi (`README`, `CONTRIBUTING`, `docs/`) | `docs(copywriting): tambah label menu baru` |
+| `test` | Menambah atau memperbaiki automated test (PHPUnit / Vitest) | `test(auth): tambah feature test login username dan email` |
+| `chore` | Setup project, install package, config `.gitignore`, sync branch | `chore(frontend): install react-hook-form dan zod` |
+
 ```bash
 git status
 git add .
 git commit -m "feat(frontend): tambah modal lapor blocker (JN-10)"
 ```
+*(Seluruh Pull Request akan dicek otomatis oleh GitHub Actions di `.github/workflows/ci.yml`.)*
 
 ### Langkah 4 — Push Branch & Buka Pull Request ke `develop`
 ```bash

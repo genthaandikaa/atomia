@@ -1,0 +1,107 @@
+name: ChronoDesk CI & SOP Checks
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+
+jobs:
+  commit-and-pr-rules:
+    name: Conventional Commit & PR Size Check
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate PR title, commit messages, and max 50 files rule
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          PATTERN='^(feat|update|fix|refactor|style|docs|test|chore)(\([a-z0-9._-]+\))?:\s.+'
+
+          if [[ ! "$PR_TITLE" =~ $PATTERN ]]; then
+            echo "ERROR: Judul PR '$PR_TITLE' harus mengikuti format prefix: feat|update|fix|refactor|style|docs|test|chore (contoh: 'feat(auth): tambah login page')"
+            exit 1
+          fi
+
+          INVALID=0
+          while IFS= read -r subject; do
+            if [[ "$subject" =~ ^Merge\  ]]; then
+              continue
+            fi
+            if [[ ! "$subject" =~ $PATTERN ]]; then
+              echo "ERROR: Commit '$subject' tidak mengikuti format prefix wajib (feat|update|fix|refactor|style|docs|test|chore)."
+              INVALID=1
+            fi
+          done < <(git log --format=%s "${BASE_SHA}..${HEAD_SHA}")
+
+          if [[ "$INVALID" -ne 0 ]]; then
+            exit 1
+          fi
+
+          FILE_COUNT=$(git diff --name-only "${BASE_SHA}..${HEAD_SHA}" | wc -l)
+          echo "Changed files in PR: ${FILE_COUNT}"
+          if [[ "$FILE_COUNT" -gt 50 ]]; then
+            echo "ERROR: PR mengubah ${FILE_COUNT} file (maksimal 50 file sesuai SOP §7.12)."
+            exit 1
+          fi
+
+  frontend-checks:
+    name: Frontend Oxlint & TypeScript Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Oxlint
+        run: npm run lint
+
+      - name: Run TypeScript check and Vite production build
+        run: npm run build
+
+  backend-checks:
+    name: Backend PHPUnit Feature Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite, sqlite3, openssl, fileinfo, curl, zip
+          coverage: none
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Prepare .env for testing
+        run: |
+          cp .env.example .env
+          php artisan key:generate --no-interaction
+
+      - name: Run PHPUnit tests
+        run: php artisan test

@@ -54,8 +54,8 @@ Dokumen ini berlaku wajib di seluruh workspace ChronoDesk (React TSX frontend + 
 8. **Penamaan**:
    - Komponen `PascalCase.tsx`, hook `useX.ts`, API `getX.api.ts`, service `x.service.ts`, type `x-y.type.ts`, schema `x.schema.ts`, constant & folder `kebab-case`, variable `camelCase`.
 9. **Git, PR & Dokumentasi**:
-   - Conventional commit. 1 PR per fitur, maksimal 50 file, base branch sesuai track (lihat `CONTRIBUTING.md`).
-   - Sebelum PR: `npm run build`, `npm run lint`, dan `php artisan test` (jika backend berubah) lulus.
+   - Prefix commit wajib (`feat:`, `update:`, `fix:`, `refactor:`, `style:`, `docs:`, `test:`, `chore:`). 1 PR per fitur ke `develop`, maksimal 50 file (lihat `CONTRIBUTING.md`).
+   - Sebelum PR: `npm run build`, `npm run lint`, dan `php artisan test` (jika backend berubah) lulus — diverifikasi otomatis juga di `.github/workflows/ci.yml`.
    - Perbarui dokumentasi jika halaman, fitur, API, state management, atau permission berubah.
    - Detail dan contoh kode: [README.md bagian 7](./README.md#7-standar-pengembangan-sop--wajib-diikuti).
 
