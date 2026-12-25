@@ -1,11 +1,5 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
-
-interface ModalProps {
-  open: boolean;
-  title: string;
-  onClose: () => void;
-  children: ReactNode;
-}
+import { useEffect, useId, useRef } from 'react';
+import type { ModalProps } from '@/shared/types/ui.type';
 
 export function Modal({ open, title, onClose, children }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);

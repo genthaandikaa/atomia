@@ -1,15 +1,4 @@
-import type { ReactNode } from 'react';
-
-interface FieldFrameProps {
-  controlId: string;
-  hintId: string;
-  errorId: string;
-  label: string;
-  required?: boolean;
-  hint?: string;
-  error?: string;
-  children: ReactNode;
-}
+import type { FieldFrameProps } from '@/shared/types/form.type';
 
 export function FieldFrame({
   controlId,

@@ -1,9 +1,5 @@
 import { cn } from '@/shared/lib/utils';
-
-interface SpinnerProps {
-  label?: string;
-  className?: string;
-}
+import type { SpinnerProps } from '@/shared/types/ui.type';
 
 export function Spinner({ label = 'Memuat data...', className }: SpinnerProps) {
   return (

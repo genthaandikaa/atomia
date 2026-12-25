@@ -9,6 +9,11 @@ import {
 } from '@/features/hris/constants/leave-types';
 import { useLeaveBalance, useSubmitLeaveRequest } from '@/features/hris/hooks/useLeave';
 import { countLeaveDays } from '@/features/hris/services/hris-time.service';
+import type {
+  LeaveBalanceLineProps,
+  LeaveFormProps,
+  LeaveModalProps,
+} from '@/features/hris/types/hris-components.type';
 import { createLeaveSchema, type LeaveFormValues } from '@/features/hris/validation/leave.schema';
 import { ComputedField } from '@/shared/components/form/ComputedField';
 import { FormField } from '@/shared/components/form/FormField';
@@ -18,7 +23,7 @@ import { FormActions } from '@/shared/components/ui/FormActions';
 import { Modal } from '@/shared/components/ui/Modal';
 import { handleApiError } from '@/shared/utils/error-handler';
 
-function BalanceLine({ isPending, isError, remainingDays }: { isPending: boolean; isError: boolean; remainingDays?: number }) {
+function BalanceLine({ isPending, isError, remainingDays }: LeaveBalanceLineProps) {
   if (isPending) return <p className="text-sm text-ink-secondary">Memuat sisa cuti...</p>;
   if (isError || remainingDays === undefined) {
     return <p className="text-sm text-ink-secondary">Sisa cuti belum bisa ditampilkan.</p>;
@@ -28,10 +33,6 @@ function BalanceLine({ isPending, isError, remainingDays }: { isPending: boolean
       Sisa cuti: <strong className="font-semibold text-ink">{remainingDays} hari</strong>
     </p>
   );
-}
-
-interface LeaveFormProps {
-  onClose: () => void;
 }
 
 function LeaveForm({ onClose }: LeaveFormProps) {
@@ -150,11 +151,6 @@ function LeaveForm({ onClose }: LeaveFormProps) {
       />
     </form>
   );
-}
-
-interface LeaveModalProps {
-  open: boolean;
-  onClose: () => void;
 }
 
 export function LeaveModal({ open, onClose }: LeaveModalProps) {

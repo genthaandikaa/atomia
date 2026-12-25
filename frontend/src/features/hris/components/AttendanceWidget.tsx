@@ -6,15 +6,10 @@ import {
   formatAttendanceTime,
   resolveNextAttendanceAction,
 } from '@/features/hris/services/hris-time.service';
-import type { AttendanceRecord } from '@/features/hris/types/hris.type';
+import type { AttendanceSummaryProps } from '@/features/hris/types/hris-components.type';
 import { Button } from '@/shared/components/ui/Button';
 import { ButtonVariant } from '@/shared/components/ui/button-variants';
 import { Spinner } from '@/shared/components/ui/Spinner';
-
-interface AttendanceSummaryProps {
-  record: AttendanceRecord;
-  onAction: (action: AttendanceActionType) => void;
-}
 
 function AttendanceSummary({ record, onAction }: AttendanceSummaryProps) {
   const nextAction = resolveNextAttendanceAction(record);

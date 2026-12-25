@@ -5,21 +5,19 @@ import { SYSTEM_ERROR_MESSAGE } from '@/features/hris/constants/hris-messages';
 import {
   AttendanceAction,
   WORK_MODE_OPTIONS,
-  type AttendanceActionType,
   type WorkModeType,
 } from '@/features/hris/constants/work-modes';
 import { useCheckInAttendance, useCheckOutAttendance } from '@/features/hris/hooks/useAttendance';
+import type {
+  AttendanceFormProps,
+  AttendanceModalProps,
+} from '@/features/hris/types/hris-components.type';
 import { createAttendanceSchema, type AttendanceFormValues } from '@/features/hris/validation/attendance.schema';
 import { SelectField } from '@/shared/components/form/SelectField';
 import { TextArea } from '@/shared/components/form/TextArea';
 import { FormActions } from '@/shared/components/ui/FormActions';
 import { Modal } from '@/shared/components/ui/Modal';
 import { handleApiError } from '@/shared/utils/error-handler';
-
-interface AttendanceFormProps {
-  action: AttendanceActionType;
-  onClose: () => void;
-}
 
 function AttendanceForm({ action, onClose }: AttendanceFormProps) {
   const isCheckIn = action === AttendanceAction.CheckIn;
@@ -92,11 +90,6 @@ function AttendanceForm({ action, onClose }: AttendanceFormProps) {
       />
     </form>
   );
-}
-
-interface AttendanceModalProps {
-  action: AttendanceActionType | null;
-  onClose: () => void;
 }
 
 export function AttendanceModal({ action, onClose }: AttendanceModalProps) {

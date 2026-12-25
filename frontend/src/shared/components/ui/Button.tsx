@@ -1,15 +1,6 @@
-import type { ButtonHTMLAttributes, Ref } from 'react';
-import {
-  BUTTON_VARIANT_CLASS,
-  ButtonVariant,
-  type ButtonVariantType,
-} from '@/shared/components/ui/button-variants';
+import { BUTTON_VARIANT_CLASS, ButtonVariant } from '@/shared/components/ui/button-variants';
 import { cn } from '@/shared/lib/utils';
-
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: ButtonVariantType;
-  ref?: Ref<HTMLButtonElement>;
-}
+import type { ButtonProps } from '@/shared/types/ui.type';
 
 export function Button({
   variant = ButtonVariant.Primary,
