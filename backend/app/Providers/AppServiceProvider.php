@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Repositories\AiRepository;
+use App\Repositories\Interfaces\AiRepositoryInterface;
 use App\Repositories\Interfaces\SystemHealthRepositoryInterface;
 use App\Repositories\Interfaces\UserRepositoryInterface;
 use App\Repositories\SystemHealthRepository;
@@ -28,6 +30,11 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(
             UserRepositoryInterface::class,
             UserRepository::class,
+        );
+
+        $this->app->bind(
+            AiRepositoryInterface::class,
+            AiRepository::class,
         );
     }
 
