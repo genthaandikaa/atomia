@@ -1,9 +1,10 @@
 export const QUERY_KEYS = {
-  health: ['health'] as const,
+  health: ['system', 'health'] as const,
+  authMe: ['auth', 'me'] as const,
   hris: {
     attendanceToday: ['hris', 'attendance', 'today'] as const,
-    leaveBalance: ['hris', 'leaves', 'balance'] as const,
+    leaveBalance: ['hris', 'leave', 'balance'] as const,
     leaves: ['hris', 'leaves'] as const,
     overtimes: ['hris', 'overtimes'] as const,
   },
-} as const;
+};
