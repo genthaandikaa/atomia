@@ -23,4 +23,14 @@ export const QUERY_KEYS = {
   demo: {
     state: ['demo', 'state'] as const,
   },
+  tasks: {
+    myToday: ['tasks', 'my-today'] as const,
+  },
+  blockers: {
+    all: ['blockers'] as const,
+  },
+  disputes: {
+    list: ['disputes', 'list'] as const,
+    eligible: ['disputes', 'eligible'] as const,
+  },
 };
