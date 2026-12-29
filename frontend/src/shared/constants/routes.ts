@@ -2,6 +2,7 @@ export const ROUTES = {
   home: '/',
   login: '/login',
   forbidden: '/forbidden',
+  profile: '/profile',
   panelEmployee: '/panel/employee',
   panelPm: '/panel/pm',
   panelHrd: '/panel/hrd',

@@ -14,6 +14,9 @@ import { ROUTES } from '@/shared/constants/routes';
 const RolePanelPage = lazy(() =>
   import('@/app/pages/RolePanelPage').then((mod) => ({ default: mod.RolePanelPage })),
 );
+const ProfilePage = lazy(() =>
+  import('@/app/pages/ProfilePage').then((mod) => ({ default: mod.ProfilePage })),
+);
 const AiControlCenterPage = lazy(() =>
   import('@/app/pages/AiControlCenterPage').then((mod) => ({ default: mod.AiControlCenterPage })),
 );
@@ -96,6 +99,14 @@ export function AppRouter() {
             element={
               <ProtectedRoute requiredPermission="manage_integrations" redirectToForbidden>
                 <IntegrationsHubPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path={ROUTES.profile}
+            element={
+              <ProtectedRoute>
+                <ProfilePage />
               </ProtectedRoute>
             }
           />

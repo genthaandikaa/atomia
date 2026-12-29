@@ -14,6 +14,11 @@ export function buildSidebarNavigation(user: AuthUser): readonly NavGroupConfig[
           description: 'Ringkasan hari ini dan kehadiran',
           to: homeRoute,
         },
+        {
+          label: 'Profil',
+          description: 'Akun dan pairing kanal bot',
+          to: ROUTES.profile,
+        },
       ],
     },
     {
