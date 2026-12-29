@@ -17,6 +17,16 @@ export function buildSidebarNavigation(user: AuthUser): readonly NavGroupConfig[
       ],
     },
     {
+      groupLabel: 'Prestasi Tim',
+      items: [
+        {
+          label: 'Leaderboard Positif',
+          description: 'Peringkat prestasi dan streak tim',
+          to: ROUTES.leaderboard,
+        },
+      ],
+    },
+    {
       groupLabel: 'Eksekusi Proyek',
       items: [
         {

@@ -1,5 +1,6 @@
 export const ROUTES = {
   home: '/',
+  leaderboard: '/leaderboard',
   login: '/login',
   forbidden: '/forbidden',
   panelEmployee: '/panel/employee',

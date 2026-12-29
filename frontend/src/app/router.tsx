@@ -11,6 +11,9 @@ import { ProtectedRoute } from '@/middleware/ProtectedRoute';
 import { Spinner } from '@/shared/components/ui/Spinner';
 import { ROUTES } from '@/shared/constants/routes';
 
+const LeaderboardPage = lazy(() =>
+  import('@/app/pages/LeaderboardPage').then((mod) => ({ default: mod.LeaderboardPage })),
+);
 const RolePanelPage = lazy(() =>
   import('@/app/pages/RolePanelPage').then((mod) => ({ default: mod.RolePanelPage })),
 );
@@ -40,6 +43,14 @@ export function AppRouter() {
             element={
               <ProtectedRoute>
                 <HomePage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path={ROUTES.leaderboard}
+            element={
+              <ProtectedRoute>
+                <LeaderboardPage />
               </ProtectedRoute>
             }
           />
