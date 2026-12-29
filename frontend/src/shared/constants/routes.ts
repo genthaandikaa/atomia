@@ -4,6 +4,7 @@ export const ROUTES = {
   forbidden: '/forbidden',
   panelEmployee: '/panel/employee',
   panelPm: '/panel/pm',
+  badges: '/badges',
   panelHrd: '/panel/hrd',
   panelDeptHead: '/panel/dept-head',
   panelAdmin: '/panel/admin',

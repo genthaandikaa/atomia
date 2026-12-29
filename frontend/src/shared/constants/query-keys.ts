@@ -7,6 +7,9 @@ export const QUERY_KEYS = {
     leaves: ['hris', 'leaves'] as const,
     overtimes: ['hris', 'overtimes'] as const,
   },
+  badges: {
+    mine: ['badges', 'mine'] as const,
+  },
   aiCenter: {
     provider: ['ai', 'provider'] as const,
     configs: ['ai', 'configs'] as const,

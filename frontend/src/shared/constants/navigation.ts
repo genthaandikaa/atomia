@@ -34,6 +34,16 @@ export function buildSidebarNavigation(user: AuthUser): readonly NavGroupConfig[
       ],
     },
     {
+      groupLabel: 'Penghargaan',
+      items: [
+        {
+          label: 'Lencana & Streak',
+          description: 'Lencana prestasi dan Early Bird streak',
+          to: ROUTES.badges,
+        },
+      ],
+    },
+    {
       groupLabel: 'Tata Kelola',
       items: [
         {

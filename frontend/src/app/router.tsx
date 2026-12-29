@@ -17,6 +17,9 @@ const RolePanelPage = lazy(() =>
 const AiControlCenterPage = lazy(() =>
   import('@/app/pages/AiControlCenterPage').then((mod) => ({ default: mod.AiControlCenterPage })),
 );
+const BadgesPage = lazy(() =>
+  import('@/app/pages/BadgesPage').then((mod) => ({ default: mod.BadgesPage })),
+);
 const IntegrationsHubPage = lazy(() =>
   import('@/app/pages/IntegrationsHubPage').then((mod) => ({ default: mod.IntegrationsHubPage })),
 );
@@ -56,6 +59,14 @@ export function AppRouter() {
             element={
               <ProtectedRoute allowedRoles={[UserRole.Pm, UserRole.SuperAdmin]}>
                 <RolePanelPage role={UserRole.Pm} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path={ROUTES.badges}
+            element={
+              <ProtectedRoute>
+                <BadgesPage />
               </ProtectedRoute>
             }
           />
