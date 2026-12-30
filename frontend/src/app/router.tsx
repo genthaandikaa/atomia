@@ -29,6 +29,12 @@ function RouteLoadingFallback() {
   );
 }
 
+const NotificationPreferencesPage = lazy(() =>
+  import('@/app/pages/NotificationPreferencesPage').then((mod) => ({
+    default: mod.NotificationPreferencesPage,
+  })),
+);
+
 export function AppRouter() {
   return (
     <Suspense fallback={<RouteLoadingFallback />}>
@@ -80,6 +86,14 @@ export function AppRouter() {
             element={
               <ProtectedRoute allowedRoles={[UserRole.SuperAdmin]}>
                 <RolePanelPage role={UserRole.SuperAdmin} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path={ROUTES.notificationPreferences}
+            element={
+              <ProtectedRoute>
+                <NotificationPreferencesPage />
               </ProtectedRoute>
             }
           />

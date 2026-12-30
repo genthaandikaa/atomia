@@ -9,4 +9,5 @@ export const ROUTES = {
   panelAdmin: '/panel/admin',
   aiCenter: '/ai-center',
   integrations: '/integrations',
+  notificationPreferences: '/settings/notifications',
 } as const;

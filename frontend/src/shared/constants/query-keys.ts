@@ -20,6 +20,9 @@ export const QUERY_KEYS = {
     logs: (page: number, channelType?: string) =>
       ['integrations', 'logs', page, channelType ?? 'all'] as const,
   },
+  notificationPreferences: {
+    list: ['notification-preferences', 'list'] as const,
+  },
   demo: {
     state: ['demo', 'state'] as const,
   },

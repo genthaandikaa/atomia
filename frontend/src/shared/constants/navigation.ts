@@ -73,6 +73,16 @@ export function buildSidebarNavigation(user: AuthUser): readonly NavGroupConfig[
         },
       ],
     },
+    {
+      groupLabel: 'Preferensi',
+      items: [
+        {
+          label: 'Notifikasi',
+          description: 'Pilih kanal notifikasi per jenis kabar',
+          to: ROUTES.notificationPreferences,
+        },
+      ],
+    },
   ];
 
   const isSuperAdmin = user.role === UserRole.SuperAdmin;
