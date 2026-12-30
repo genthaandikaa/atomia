@@ -72,9 +72,18 @@ Detail perintah Git lengkap ada di **[CONTRIBUTING.md](./CONTRIBUTING.md)**.
 ---
 
 ## 6. Setup Project
-1. Baca **[SETUP.md](./SETUP.md)** untuk install Laragon/MySQL + buat DB `chronodesk_db` + jalankan `backend/` dan `frontend/`.
+1. Baca **[SETUP.md](./SETUP.md)**. Isinya langkah lengkap dari `git clone` sampai aplikasi jalan: Laragon/MySQL + phpMyAdmin, backend Laravel, frontend React, data demo dan akun demo, 9Router AI, Bot Telegram/WhatsApp, webhook GitHub/GitLab, dan Simulator Siklus. Bagian 0 berisi ringkasan jalur cepat.
 2. Buka **[Figma Design](https://www.figma.com/design/yoWFAvrbxjTMOaJ3M2qAOE)** & **[Flowchart FigJam](https://www.figma.com/board/Wi0KKYBakVGtWNTSnQg6m6)**.
 3. Cek tab namamu di **[Google Sheets Task](https://docs.google.com/spreadsheets/d/1CbxK-vK-pg3SZxLYLF1Ru57uOgCEdAZq1UIok9KVsuM/edit)**, buat branch baru dari **`develop`** (`git checkout develop && git pull origin develop`), dan mulai kerjakan!
+
+**Akses cepat setelah setup selesai:**
+
+| Layanan | Alamat | Keterangan |
+|---|---|---|
+| Frontend | `http://localhost:5173` | Halaman login, lalu panel sesuai role |
+| API Backend | `http://127.0.0.1:8000/api/v1/health` | Harus mengembalikan `"status": "ok"` |
+| phpMyAdmin | `http://localhost/phpmyadmin` | Database `chronodesk_db` |
+| Akun demo | `admin.nadia`, `hrd.rina`, `pm.arif`, `damar.wijaya` | Kata sandi `password123` (lihat SETUP.md bagian 4) |
 
 ---
 
