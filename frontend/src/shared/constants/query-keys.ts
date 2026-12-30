@@ -14,6 +14,10 @@ export const QUERY_KEYS = {
     logs: (page: number, agentKey?: string) => ['ai', 'logs', page, agentKey ?? 'all'] as const,
     memories: ['ai', 'memories'] as const,
   },
+  points: {
+    ledger: ['points', 'ledger'] as const,
+    warningLetters: ['points', 'warning-letters'] as const,
+  },
   integrations: {
     channels: ['integrations', 'channels'] as const,
     identities: ['integrations', 'identities'] as const,

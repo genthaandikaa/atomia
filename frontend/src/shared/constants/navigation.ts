@@ -51,6 +51,16 @@ export function buildSidebarNavigation(user: AuthUser): readonly NavGroupConfig[
       ],
     },
     {
+      groupLabel: 'Kinerja Pribadi',
+      items: [
+        {
+          label: 'Performa Saya',
+          description: 'Riwayat poin dan status peringatan privat',
+          to: ROUTES.myPerformance,
+        },
+      ],
+    },
+    {
       groupLabel: 'Sistem & Kanal',
       items: [
         {

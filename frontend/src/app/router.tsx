@@ -21,6 +21,10 @@ const IntegrationsHubPage = lazy(() =>
   import('@/app/pages/IntegrationsHubPage').then((mod) => ({ default: mod.IntegrationsHubPage })),
 );
 
+const MyPerformancePage = lazy(() =>
+  import('@/app/pages/MyPerformancePage').then((mod) => ({ default: mod.MyPerformancePage })),
+);
+
 function RouteLoadingFallback() {
   return (
     <div className="flex justify-center py-12">
@@ -72,6 +76,14 @@ export function AppRouter() {
             element={
               <ProtectedRoute allowedRoles={[UserRole.DeptHead, UserRole.SuperAdmin]}>
                 <RolePanelPage role={UserRole.DeptHead} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path={ROUTES.myPerformance}
+            element={
+              <ProtectedRoute>
+                <MyPerformancePage />
               </ProtectedRoute>
             }
           />
